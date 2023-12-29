@@ -2,6 +2,7 @@ package com.igmun.homefinance.graph.application;
 
 import com.igmun.homefinance.graph.domain.ObjectData;
 import com.igmun.homefinance.graph.domain.PrimitiveData;
+import com.igmun.homefinance.graph.domain.service.AccumulatedBalanceObjectDataConverter;
 import com.igmun.homefinance.graph.domain.service.DailyBalanceObjectDataConverter;
 import com.igmun.homefinance.graph.domain.service.DailyBalancePrimitiveDataConverter;
 import com.igmun.homefinance.graph.domain.service.MonthlyBalanceObjectDataConverter;
@@ -20,13 +21,11 @@ public class IncomeExpenseDataService {
 
   private final PositionRepository positionRepository;
   private final MonthlyBalanceObjectDataConverter monthlyBalanceObjectDataConverter;
-  private final DailyBalanceObjectDataConverter dailyBalanceObjectDataConverter;
+  private final AccumulatedBalanceObjectDataConverter accumulatedBalanceObjectDataConverter;
 
   public ObjectData getData(LocalDate begin, LocalDate end) {
     List<Position> positions = positionRepository.findByDateBetween(begin, end);
-    if (begin.getMonthValue() != end.getMonthValue()) {
-      return monthlyBalanceObjectDataConverter.getData(positions);
-    }
-    return dailyBalanceObjectDataConverter.getData(positions);
+    return monthlyBalanceObjectDataConverter.getData(positions).addDatasets(
+      accumulatedBalanceObjectDataConverter.getData(positions).datasets());
   }
 }

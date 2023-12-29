@@ -16,7 +16,7 @@ public abstract class ObjectDataConverter<T extends RawDataExtractor> {
   private final T rawDataExtractor;
 
   public ObjectData getData(List<Position> positions) {
-    return rawDataExtractor.extractData(positions).data().entrySet().stream()
+    return rawDataExtractor.getRawData(positions).data().entrySet().stream()
       .reduce(
         ObjectData.empty(),
         objectDataAccumulator(),

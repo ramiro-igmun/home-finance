@@ -18,6 +18,10 @@ public record ObjectData(List<Dataset> datasets) {
     public Dataset withColor(String color) {
       return new Dataset(this.data, this.label, this.type, color);
     }
+
+    public Dataset withType(String type) {
+      return new Dataset(this.data, this.label, type, this.backgroundColor);
+    }
   }
 
   public record Data(String x, BigDecimal y) {}
@@ -28,6 +32,11 @@ public record ObjectData(List<Dataset> datasets) {
 
   public ObjectData addDataSet(Dataset dataset) {
     List<Dataset> newDatasets = Stream.concat(datasets.stream(), Stream.of(dataset)).toList();
+    return new ObjectData(newDatasets);
+  }
+
+  public ObjectData addDatasets(List<Dataset> datasets) {
+    List<Dataset> newDatasets = Stream.concat(this.datasets.stream(), datasets.stream()).toList();
     return new ObjectData(newDatasets);
   }
 }

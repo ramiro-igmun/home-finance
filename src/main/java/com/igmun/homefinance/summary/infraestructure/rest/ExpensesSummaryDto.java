@@ -9,6 +9,8 @@ import lombok.Data;
 public class ExpensesSummaryDto {
   private LocalDate start;
   private LocalDate end;
+  private BigDecimal total;
+  private BigDecimal monthlyAverage;
   private List<GroupSummaryDto> groups;
 
 

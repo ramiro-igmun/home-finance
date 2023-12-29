@@ -19,7 +19,7 @@ public class CategoryExpenseDataExtractor implements RawDataExtractor {
   public RawData extractData(List<Position> positions) {
 
     return new RawData(positions.stream()
-      .filter(position -> Position.Type.EXPENSE == position.getType())
+      .filter(position -> Position.Type.INCOME != position.getType())
       .collect(Collectors.groupingBy(position -> position.getCategory().getTag(),
         Collectors.groupingBy(
           position -> YearMonth.of(position.getDate().getYear(), position.getDate().getMonth()).atDay(1).toString(),

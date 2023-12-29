@@ -15,6 +15,8 @@ public class ExpensesSummaryMapper {
         ExpensesSummaryDto dto = new ExpensesSummaryDto();
         dto.setStart(expensesSummary.getStart());
         dto.setEnd(expensesSummary.getEnd());
+        dto.setTotal(expensesSummary.getTotal());
+        dto.setMonthlyAverage(expensesSummary.getMonthlyAverage());
 
       List<ExpensesSummaryDto.GroupSummaryDto> groupSummaryDtos =
         expensesSummary.getGroups().stream().map(this::toGroupSummaryDto)

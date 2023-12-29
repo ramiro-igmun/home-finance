@@ -41,7 +41,7 @@ public class Position {
     INCOME, EXPENSE;
 
     public static Type fromAmount(BigDecimal amount) {
-      if (amount.signum() == -1) {
+      if (amount.compareTo(BigDecimal.ZERO) <= 0) {
         return EXPENSE;
       }
       return INCOME;
