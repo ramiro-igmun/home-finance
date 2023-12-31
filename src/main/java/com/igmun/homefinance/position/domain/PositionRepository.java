@@ -15,6 +15,10 @@ public interface PositionRepository {
   List<Position> findByDescription(String description);
   List<Position> findByDescriptionContaining(String description);
   List<Position> findByCategory(Category category);
+
+  List<Position> findByDateBetweenExcluding(LocalDate beginDate, LocalDate endDate,
+    List<String> exclusions);
+
   List<Position> findByDateBetween(LocalDate beginDate, LocalDate endDate);
   Position getOldestPosition();
   Position getNewestPosition();

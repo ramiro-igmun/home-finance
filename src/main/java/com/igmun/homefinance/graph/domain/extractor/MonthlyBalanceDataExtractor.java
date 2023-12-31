@@ -1,4 +1,4 @@
-package com.igmun.homefinance.graph.domain.service;
+package com.igmun.homefinance.graph.domain.extractor;
 
 import com.igmun.homefinance.graph.domain.RawData;
 import com.igmun.homefinance.position.domain.Position;

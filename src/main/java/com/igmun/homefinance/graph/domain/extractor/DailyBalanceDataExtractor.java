@@ -1,4 +1,4 @@
-package com.igmun.homefinance.graph.domain.service;
+package com.igmun.homefinance.graph.domain.extractor;
 
 import com.igmun.homefinance.graph.domain.RawData;
 import com.igmun.homefinance.position.domain.Position;
@@ -7,8 +7,6 @@ import org.springframework.stereotype.Component;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.stream.Collectors;
-
-import static com.igmun.homefinance.position.domain.Positions.densifyPositions;
 
 @Component
 public class DailyBalanceDataExtractor implements RawDataExtractor {

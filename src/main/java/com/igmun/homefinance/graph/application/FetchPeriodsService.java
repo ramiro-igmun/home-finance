@@ -45,6 +45,15 @@ public class FetchPeriodsService {
     return timePeriods;
   }
 
+  //Gets a time period for each year between beginDate and endDate
+//  private static List<TimePeriod> getTimePeriods(LocalDate beginDate, LocalDate endDate) {
+//    List<TimePeriod> timePeriods = new ArrayList<>();
+//    for (int year = beginDate.getYear(); year <= endDate.getYear(); year++) {
+//      timePeriods.add(getYearPeriod(year));
+//    }
+//    return timePeriods;
+//  }
+
   private static TimePeriod getYearPeriod(int year) {
     LocalDate startOfYear = Year.of(year).atMonthDay(MonthDay.of(1, 1));
     LocalDate endOfYear = Year.of(year).atMonthDay(MonthDay.of(12, 31));

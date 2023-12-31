@@ -56,6 +56,11 @@ public class PositionJdbcRepositoryAdapter implements PositionRepository {
   }
 
   @Override
+  public List<Position> findByDateBetweenExcluding(LocalDate beginDate, LocalDate endDate, List<String> exclusions) {
+    return jdbcRepository.findByDateBetweenExcluding(beginDate, endDate, exclusions).stream().map(jdbcMapper::toPosition).toList();
+  }
+
+  @Override
   public List<Position> findByDateBetween(LocalDate beginDate, LocalDate endDate) {
     return jdbcRepository.findByDateBetween(beginDate, endDate).stream().map(jdbcMapper::toPosition).toList();
   }

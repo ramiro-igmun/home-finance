@@ -1,15 +1,16 @@
-package com.igmun.homefinance.graph.domain.service;
+package com.igmun.homefinance.graph.domain.converter;
 
 import com.igmun.homefinance.graph.domain.ObjectData;
+import com.igmun.homefinance.graph.domain.extractor.AccumulatedBalanceDataExtractor;
 import com.igmun.homefinance.position.domain.Position;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-@Service public class AccumulatedBalanceObjectDataConverter
-  extends ObjectDataConverter<AccumulatedBalanceDataExtractor> {
+@Service public class AccumulatedBalanceDataConverter
+  extends DataConverter<AccumulatedBalanceDataExtractor> {
 
-  public AccumulatedBalanceObjectDataConverter(AccumulatedBalanceDataExtractor rawDataExtractor) {
+  public AccumulatedBalanceDataConverter(AccumulatedBalanceDataExtractor rawDataExtractor) {
     super(rawDataExtractor);
   }
 

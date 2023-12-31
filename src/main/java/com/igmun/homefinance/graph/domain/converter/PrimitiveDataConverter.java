@@ -1,7 +1,9 @@
-package com.igmun.homefinance.graph.domain.service;
+package com.igmun.homefinance.graph.domain.converter;
 
 import com.igmun.homefinance.graph.domain.PrimitiveData;
+import com.igmun.homefinance.graph.domain.extractor.RawDataExtractor;
 import com.igmun.homefinance.position.domain.Position;
+import java.util.ArrayList;
 import lombok.RequiredArgsConstructor;
 
 import java.math.BigDecimal;
@@ -32,7 +34,7 @@ public abstract class PrimitiveDataConverter<T extends RawDataExtractor> {
 
   private static BiFunction<PrimitiveData, ? super Map.Entry<String, Map<String, Double>>, PrimitiveData> primitiveDataAccumulator() {
     return (primitiveData, entry) -> {
-      Set<String> dataLabels = new LinkedHashSet<>(entry.getValue().keySet());
+      List<String> dataLabels = new ArrayList<>(entry.getValue().keySet());
       dataLabels.addAll(primitiveData.labels());
       String datasetLabel = entry.getKey();
       List<BigDecimal> data = entry.getValue().values().stream().map(value -> BigDecimal.valueOf(value).setScale(2, RoundingMode.DOWN)).toList();

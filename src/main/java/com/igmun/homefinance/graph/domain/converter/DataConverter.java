@@ -1,6 +1,7 @@
-package com.igmun.homefinance.graph.domain.service;
+package com.igmun.homefinance.graph.domain.converter;
 
 import com.igmun.homefinance.graph.domain.ObjectData;
+import com.igmun.homefinance.graph.domain.extractor.RawDataExtractor;
 import com.igmun.homefinance.position.domain.Position;
 import lombok.RequiredArgsConstructor;
 
@@ -11,7 +12,7 @@ import java.util.function.BiFunction;
 import java.util.stream.Stream;
 
 @RequiredArgsConstructor
-public abstract class ObjectDataConverter<T extends RawDataExtractor> {
+public abstract class DataConverter<T extends RawDataExtractor> {
 
   private final T rawDataExtractor;
 

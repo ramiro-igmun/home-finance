@@ -14,6 +14,10 @@ public interface PositionJdbcRepository extends CrudRepository<PositionJdbc, Lon
   List<PositionJdbc> findByCategory(@Param("category") String category);
   @Query("select * from POSITION p where p.DATE <= :endDate and p.DATE >= :beginDate order by DATE")
   List<PositionJdbc> findByDateBetween(@Param("beginDate") LocalDate beginDate, @Param("endDate") LocalDate endDate);
+  @Query("select * from POSITION p where p.DATE <= :endDate and p.DATE >= :beginDate and p.CATEGORY not in (:exclusions) order by DATE")
+  List<PositionJdbc> findByDateBetweenExcluding(@Param("beginDate") LocalDate beginDate,
+    @Param("endDate") LocalDate endDate,
+    @Param("exclusions") List<String> exclusions);
   @Query("select top 1 * from POSITION order by DATE")
   PositionJdbc getOldestPosition();
   @Query("select top 1 * from POSITION order by DATE desc")
