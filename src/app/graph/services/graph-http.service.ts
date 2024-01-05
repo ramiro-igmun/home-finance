@@ -25,4 +25,9 @@ export class GraphHttpService {
     return this.httpClient.get<{data: ObjectData}>(`${this.url}/category-expense`, {params: {beginDate, endDate}}).pipe(
     );
   }
+
+  public getGroupPieData(beginDate: string, endDate: string): Observable<{data: ObjectData}> {
+    return this.httpClient.get<{data: ObjectData}>(`${this.url}/group-expense`, {params: {beginDate, endDate}}).pipe(
+    );
+  }
 }

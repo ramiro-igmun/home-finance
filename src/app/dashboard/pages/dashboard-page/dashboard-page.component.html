@@ -2,19 +2,32 @@
   <app-balance class=""></app-balance>
 </mat-card>
 <div class="grid grid-cols-3 gap-4 p-4 graphic-row">
-  <mat-card class="col-span-2 h-fit">
-    <app-income-expense-graph (dataFilter)="onDataFilter($event)"></app-income-expense-graph>
+  <mat-card #income_expense class="col-span-2 h-fit">
+    <app-income-expense-graph (dataFilter)="onDataFilter($event)"
+                              (renderComplete)="onIncomeExpenseRendered()"></app-income-expense-graph>
   </mat-card>
-  <!--  <span class="grid grid-cols-1">-->
-  <mat-card style="height: 578px">
+  <mat-card #position_list class="flex-grow">
     <mat-card-header>Positions</mat-card-header>
-    <mat-card-content class="overflow-y-scroll" >
+    <mat-card-content *ngIf="incomeExpenseRendered" class="overflow-y-scroll">
       <app-position-list [filter]="dataFilter"></app-position-list>
     </mat-card-content>
   </mat-card>
 </div>
-<div class="grid grid-cols-3 gap-4 px-4 graphic-row">
-  <mat-card class="col-span-2 h-fit">
-    <app-category-expense-graph></app-category-expense-graph>
+
+<div class="grid grid-cols-3 gap-4 px-4 pb-4 graphic-row">
+  <mat-card #expense class="col-span-2 h-fit">
+    <app-category-expense-graph (renderComplete)="onExpenseRendered()"></app-category-expense-graph>
+  </mat-card>
+  <mat-card #expense_summary>
+    <mat-card-header>Expenses</mat-card-header>
+    <mat-card-content *ngIf="expenseRendered" class="overflow-y-scroll">
+      <app-group-pie></app-group-pie>
+    </mat-card-content>
+  </mat-card>
+</div>
+
+<div class="grid grid-cols-1 gap-4 px-4 graphic-row">
+  <mat-card class="col-span-1 h-fit">
+    <app-expenses-summary></app-expenses-summary>
   </mat-card>
 </div>

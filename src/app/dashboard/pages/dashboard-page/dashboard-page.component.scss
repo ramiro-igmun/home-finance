@@ -1,3 +1,8 @@
 .graphic-row {
-  max-height: 610px;
+  display: flex;
+  align-items: stretch;
+}
+
+.graphic-row mat-card {
+  flex-grow: 1;
 }

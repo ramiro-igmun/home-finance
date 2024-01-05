@@ -33,6 +33,8 @@ import {CdkTableModule} from "@angular/cdk/table";
 import { CategoryExpenseGraphComponent } from './graph/component/category-expense-graph/category-expense-graph.component';
 import { SubCategoriesPageComponent } from './category/pages/sub-categories-page/sub-categories-page.component';
 import { ReplaceSpacePipe } from './shared/pipes/add-underscore.pipe';
+import { ExpensesSummaryComponent } from './dashboard/components/expenses-summary/expenses-summary.component';
+import { GroupPieComponent } from './graph/component/group-pie/group-pie.component';
 
 @NgModule({
   declarations: [
@@ -52,6 +54,8 @@ import { ReplaceSpacePipe } from './shared/pipes/add-underscore.pipe';
     CategoryExpenseGraphComponent,
     SubCategoriesPageComponent,
     ReplaceSpacePipe,
+    ExpensesSummaryComponent,
+    GroupPieComponent,
   ],
   imports: [
     BrowserModule,

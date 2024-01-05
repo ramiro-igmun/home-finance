@@ -1,8 +1,10 @@
 import {Component, OnInit} from '@angular/core';
-import {filter, map, Observable, of, shareReplay} from "rxjs";
+import {filter, Observable, of, shareReplay} from "rxjs";
 import {CategoryHttpService} from "../../service/category-http.service";
 import {MatDialog} from "@angular/material/dialog";
-import {AddCategoryModalComponent} from "../../components/add-category-modal/add-category-modal.component";
+import {
+  AddCategoryModalComponent
+} from "../../components/add-category-modal/add-category-modal.component";
 import {ActivatedRoute} from "@angular/router";
 import {Category} from "../../../positions/model/Category";
 
@@ -45,4 +47,7 @@ export class SubCategoriesPageComponent implements OnInit{
       });
   }
 
+  onColorChange({tag, color}: {tag: string; color: string}) {
+    this.categoryHttpService.changeCategoryColor(tag, color).subscribe(_ => this.populateTable(this.group));
+  }
 }

@@ -4,5 +4,6 @@
 </div>
 <app-categories-table [categories]="(categories$ | async) || []"
                       [detailActive]="false"
+                      (colorChange)="onColorChange($event)"
                       (delete)="onDeleteCategory($event)">
 </app-categories-table>

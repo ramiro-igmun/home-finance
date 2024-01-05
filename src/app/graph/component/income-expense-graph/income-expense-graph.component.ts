@@ -19,6 +19,7 @@ import {intervalToDuration} from 'date-fns';
 export class IncomeExpenseGraphComponent implements OnDestroy {
 
   @Output() dataFilter = new EventEmitter<{ type?: PositionType, date?: string }>();
+  @Output() renderComplete = new EventEmitter<void>();
   private chart: Chart<ChartType, { x: string; y: number }[], unknown> | undefined;
 
   constructor(private graphHttpService: GraphHttpService,
@@ -41,8 +42,10 @@ export class IncomeExpenseGraphComponent implements OnDestroy {
         map(value => value.data)
       )
       .subscribe(data => {
+        data.datasets
+          .filter(dataset => dataset.label === 'Balance')
+          .forEach(dataset => dataset.yAxisID = 'y1');
         this.chart?.destroy();
-        const config = this.moreThanMonth(data) ? this.getOptions() : this.getMonthOptions(data);
         this.chart = new Chart('chart',
           {
             type: 'bar',
@@ -63,10 +66,28 @@ export class IncomeExpenseGraphComponent implements OnDestroy {
             tooltipFormat: 'MMMM',
             displayFormats: {month: 'MMMM'}
           },
-        }
+        },
+        y: {
+          type: 'linear',
+          display: true,
+          position: 'left',
+        },
+        y1: {
+          type: 'linear',
+          display: true,
+          position: 'right',
+
+          // grid line settings
+          grid: {
+            drawOnChartArea: false, // only want the grid lines for one axis to show up
+          },
+        },
       },
-      onClick: this.getOnClick()
-    };
+      onClick: this.getOnClick(),
+      animation: {
+        onComplete: () => this.renderComplete.emit()
+      }
+    }
   }
 
   private getMonthOptions(data: ObjectData) {
@@ -79,7 +100,7 @@ export class IncomeExpenseGraphComponent implements OnDestroy {
             unit: 'day',
             displayFormats: {month: 'dd MMMM'}
           },
-        }
+        },
       },
       onClick: this.getOnClick()
     };

@@ -15,6 +15,7 @@ import autocolors from 'chartjs-plugin-autocolors'
 export class CategoryExpenseGraphComponent {
 
   @Output() dataFilter = new EventEmitter<{type?: PositionType, date?: string}>();
+  @Output() renderComplete = new EventEmitter<void>();
   private chart: Chart<ChartType, { x: string; y: number }[], unknown> | undefined;
 
   constructor(private graphHttpService: GraphHttpService,
@@ -31,7 +32,7 @@ export class CategoryExpenseGraphComponent {
       )
       .subscribe(data => {
         this.chart?.destroy();
-        console.log(data);
+        // noinspection TypeScriptValidateTypes
         this.chart = new Chart('expense',
           {
             type: 'bar',
@@ -51,6 +52,9 @@ export class CategoryExpenseGraphComponent {
                 y: {
                   stacked: true
                 }
+              },
+              animation: {
+                onComplete: () => this.renderComplete.emit()
               },
               plugins: {
                 legend: {
