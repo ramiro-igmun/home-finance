@@ -5,10 +5,8 @@ import com.igmun.homefinance.category.domain.CategoryRepository;
 import com.igmun.homefinance.graph.domain.PrimitiveData;
 import com.igmun.homefinance.graph.domain.extractor.GroupExpenseDataExtractor;
 import com.igmun.homefinance.position.domain.Position;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.stream.Collectors;
 import org.springframework.stereotype.Component;
 

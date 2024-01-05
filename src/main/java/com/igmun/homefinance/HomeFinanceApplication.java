@@ -2,23 +2,21 @@ package com.igmun.homefinance;
 
 import com.igmun.homefinance.category.domain.Category;
 import com.igmun.homefinance.category.domain.CategoryRepository;
-import com.igmun.homefinance.position.domain.PositionRepository;
 import com.igmun.homefinance.position.domain.Position;
+import com.igmun.homefinance.position.domain.PositionRepository;
 import com.igmun.homefinance.position.infrastructure.csv.RawPositionCsvDto;
 import com.igmun.homefinance.position.infrastructure.csv.RawPositionCsvRepository;
 import com.igmun.homefinance.position.infrastructure.csv.RawPositionMapper;
+import java.util.List;
+import java.util.stream.Stream;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
-import java.util.Comparator;
-import java.util.List;
-import java.util.stream.Stream;
-
 @SpringBootApplication
 @RequiredArgsConstructor
-public class HomeFinanceApplication implements CommandLineRunner {
+public class HomeFinanceApplication {
 
   private final RawPositionCsvRepository rawPositionCsvRepository;
   private final RawPositionMapper rawPositionMapper;
@@ -29,7 +27,6 @@ public class HomeFinanceApplication implements CommandLineRunner {
     SpringApplication.run(HomeFinanceApplication.class, args);
   }
 
-  @Override
   public void run(String... args) throws Exception {
     List<RawPositionCsvDto> rawPositions = rawPositionCsvRepository.getList();
     List<Position> positions = rawPositions.stream().map(rawPositionMapper::fromRawPosition).toList();

@@ -15,6 +15,6 @@ public class GroupExpenseDataExtractor implements RawDataExtractor {
       .filter(position -> Position.Type.EXPENSE == position.getType())
       .collect(Collectors.groupingBy(position -> position.getParentCategory().getTag(),
         Collectors.summingDouble(position -> position.getAmount().doubleValue())));
-    return new RawData(Map.of("", groups));
+    return new RawData(Map.of(new RawData.Series(""), groups));
   }
 }

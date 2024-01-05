@@ -13,11 +13,14 @@ public class CategoryJdbcMapper {
       category.getId(),
       category.getTag(),
       category.getColor(),
+      category.getParentId(),
       category.getSubCategories().stream()
       .map(subCategory -> new CategoryJdbc(
         subCategory.getId(),
         subCategory.getTag(),
-        subCategory.getColor())).collect(Collectors.toSet()));
+        subCategory.getColor(),
+        subCategory.getParentId())
+      ).collect(Collectors.toSet()));
   }
 
   Category toCategory(CategoryJdbc categoryJdbc) {
@@ -30,6 +33,8 @@ public class CategoryJdbcMapper {
           subCategory.getId(),
           subCategory.getTag(),
           subCategory.getColor(),
-          Collections.emptySet())).collect(Collectors.toSet()));
+          Collections.emptySet(), subCategory.getParentCategoryId()))
+        .collect(Collectors.toSet()),
+      categoryJdbc.getParentCategoryId());
   }
 }

@@ -1,5 +1,6 @@
 package com.igmun.homefinance.graph.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 
 import java.math.BigDecimal;
@@ -10,33 +11,43 @@ import java.util.stream.Stream;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public record ObjectData(List<Dataset> datasets) {
 
-  public record Dataset(List<Data> data, String label, String type, String backgroundColor){
+  public record Dataset(List<Data> data, String label, @JsonIgnore String classifier, String type,
+                        String backgroundColor) implements Comparable<Dataset> {
+
     public Dataset(List<Data> data, String label) {
-      this(data, label, "bar", null);
+      this(data, label, label, "bar", null);
     }
 
     public Dataset withColor(String color) {
-      return new Dataset(this.data, this.label, this.type, color);
+      return new Dataset(data, label, label, type, color);
     }
 
     public Dataset withType(String type) {
-      return new Dataset(this.data, this.label, type, this.backgroundColor);
+      return new Dataset(data, label, label, type, backgroundColor);
+    }
+
+    @Override
+    public int compareTo(Dataset o) {
+      return classifier.compareTo(o.classifier);
     }
   }
-
-  public record Data(String x, BigDecimal y) {}
 
   public static ObjectData empty() {
     return new ObjectData(Collections.emptyList());
   }
 
   public ObjectData addDataSet(Dataset dataset) {
-    List<Dataset> newDatasets = Stream.concat(datasets.stream(), Stream.of(dataset)).toList();
+    List<Dataset> newDatasets = Stream.concat(datasets.stream(), Stream.of(dataset))
+      .sorted()
+      .toList();
     return new ObjectData(newDatasets);
   }
 
   public ObjectData addDatasets(List<Dataset> datasets) {
     List<Dataset> newDatasets = Stream.concat(this.datasets.stream(), datasets.stream()).toList();
     return new ObjectData(newDatasets);
+  }
+
+  public record Data(String x, BigDecimal y) {
   }
 }

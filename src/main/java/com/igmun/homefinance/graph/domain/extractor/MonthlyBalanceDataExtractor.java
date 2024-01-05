@@ -14,7 +14,7 @@ public class MonthlyBalanceDataExtractor implements RawDataExtractor {
   @Override
   public RawData extractData(List<Position> positions) {
     return new RawData(positions.stream()
-      .collect(Collectors.groupingBy(position -> position.getType().toString(),
+      .collect(Collectors.groupingBy(position -> new RawData.Series(position.getType().toString()),
         Collectors.groupingBy(position -> YearMonth.of(position.getDate().getYear(), position.getDate().getMonth()).atDay(1).toString(), LinkedHashMap::new,
           Collectors.summingDouble(value -> value.getAmount().abs().doubleValue())))));
   }

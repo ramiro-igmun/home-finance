@@ -13,3 +13,7 @@ trim_trailing_whitespace = true
 [*.java]
 tab_width = 2
 max_line_length = 100
+ij_any_class_annotation_wrap = off
+ij_any_field_annotation_wrap = off
+ij_any_parameter_annotation_wrap = off
+ij_any_method_annotation_wrap = off

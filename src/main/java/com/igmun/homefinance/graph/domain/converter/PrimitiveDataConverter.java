@@ -1,6 +1,7 @@
 package com.igmun.homefinance.graph.domain.converter;
 
 import com.igmun.homefinance.graph.domain.PrimitiveData;
+import com.igmun.homefinance.graph.domain.RawData;
 import com.igmun.homefinance.graph.domain.extractor.RawDataExtractor;
 import com.igmun.homefinance.position.domain.Position;
 import java.util.ArrayList;
@@ -32,11 +33,11 @@ public abstract class PrimitiveDataConverter<T extends RawDataExtractor> {
       );
   }
 
-  private static BiFunction<PrimitiveData, ? super Map.Entry<String, Map<String, Double>>, PrimitiveData> primitiveDataAccumulator() {
+  private static BiFunction<PrimitiveData, ? super Map.Entry<RawData.Series, Map<String, Double>>, PrimitiveData> primitiveDataAccumulator() {
     return (primitiveData, entry) -> {
       List<String> dataLabels = new ArrayList<>(entry.getValue().keySet());
       dataLabels.addAll(primitiveData.labels());
-      String datasetLabel = entry.getKey();
+      String datasetLabel = entry.getKey().label();
       List<BigDecimal> data = entry.getValue().values().stream().map(value -> BigDecimal.valueOf(value).setScale(2, RoundingMode.DOWN)).toList();
       PrimitiveData.Dataset dataset = new PrimitiveData.Dataset(data, datasetLabel);
       List<PrimitiveData.Dataset> datasets = Stream.concat(primitiveData.datasets().stream(), Stream.of(dataset)).toList();

@@ -2,6 +2,7 @@ package com.igmun.homefinance.graph.domain.extractor;
 
 import com.igmun.homefinance.graph.domain.RawData;
 import com.igmun.homefinance.position.domain.Position;
+import java.util.Map;
 import org.springframework.stereotype.Component;
 
 import java.time.YearMonth;
@@ -17,7 +18,11 @@ public class CategoryExpenseDataExtractor implements RawDataExtractor {
 
     return new RawData(positions.stream()
       .filter(position -> Position.Type.INCOME != position.getType())
-      .collect(Collectors.groupingBy(position -> position.getCategory().getTag(),
+      .collect(Collectors.groupingBy(position -> new RawData.Series(
+        position.getCategory().getTag(),
+        position.getParentCategory().getTag(),
+        Map.of("color", position.getCategory().getColor())
+        ),
         Collectors.groupingBy(
           position -> YearMonth.of(position.getDate().getYear(), position.getDate().getMonth()).atDay(1).toString(),
           LinkedHashMap::new,

@@ -18,14 +18,13 @@ public class AssignCategoryService {
   private final ApplicationEventBus applicationEventBus;
 
   public void assignCategory(String description, String tag) {
-    Category parent = categoryRepository.findParentCategoryByTag(tag)
+    Category category = categoryRepository.findByTag(tag)
       .orElseThrow(NoSuchElementException::new);
     positionRepository.findByDescriptionContaining(description).forEach(position -> {
-      position.setCategory(Category.fromTag(tag));
-      position.setParentCategory(parent);
+      position.setCategory(category);
       positionRepository.save(position);
     });
-    applicationEventBus.publish(CategoryAssignedEvent.from(Category.fromTag(tag)));
+    applicationEventBus.publish(CategoryAssignedEvent.from(category));
   }
 
 }

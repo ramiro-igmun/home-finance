@@ -28,6 +28,6 @@ public class AccumulatedBalanceDataExtractor implements RawDataExtractor {
         accumulatedBalance.put(entry.getKey(), accumulated);
     }
 
-    return new RawData(Map.of("Balance", accumulatedBalance));
+    return new RawData(Map.of(new RawData.Series("Balance"), accumulatedBalance));
   }
 }

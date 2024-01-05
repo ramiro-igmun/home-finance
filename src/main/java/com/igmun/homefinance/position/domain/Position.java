@@ -37,6 +37,14 @@ public class Position {
     this.parentCategory = null;
   }
 
+  public Category getCategory() {
+    return category == null ? Category.fromTag("") : category;
+  }
+
+  public Category getParentCategory() {
+    return parentCategory == null ? Category.fromTag("") : parentCategory;
+  }
+
   public enum Type {
     INCOME, EXPENSE;
 
