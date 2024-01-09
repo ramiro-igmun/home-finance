@@ -1,6 +1,9 @@
 package com.igmun.homefinance.position.infrastructure.csv;
 
+import com.fasterxml.jackson.annotation.JsonAlias;
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.databind.DeserializationContext;
@@ -13,6 +16,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 
 @Data
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public class RawPositionCsvDto {
   @JsonProperty("fecha")
   @JsonFormat(pattern = "dd/MM/yyyy")
@@ -23,6 +27,7 @@ public class RawPositionCsvDto {
   @JsonFormat(pattern = "dd/MM/yyyy")
   private LocalDate valueDate;
   @JsonProperty("importe")
+  @JsonAlias({"importe", "importe de la operación"})
   @JsonDeserialize(using = CustomBigDecimalDeserializer.class)
   private BigDecimal amount;
   @JsonProperty("saldo")

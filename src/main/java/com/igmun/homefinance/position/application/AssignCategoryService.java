@@ -1,6 +1,8 @@
 package com.igmun.homefinance.position.application;
 
 import com.igmun.homefinance.category.domain.Category;
+import com.igmun.homefinance.categoryindex.domain.CategoryIndex;
+import com.igmun.homefinance.categoryindex.domain.CategoryIndexRepository;
 import com.igmun.homefinance.category.domain.CategoryRepository;
 import com.igmun.homefinance.position.domain.PositionRepository;
 import com.igmun.homefinance.position.domain.event.CategoryAssignedEvent;
@@ -24,7 +26,7 @@ public class AssignCategoryService {
       position.setCategory(category);
       positionRepository.save(position);
     });
-    applicationEventBus.publish(CategoryAssignedEvent.from(category));
+    applicationEventBus.publish(CategoryAssignedEvent.from(category, description));
   }
 
 }

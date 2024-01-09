@@ -1,5 +1,6 @@
 package com.igmun.homefinance.category.domain;
 
+import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -21,6 +22,10 @@ public class CategoryMap {
   private Map<Long, Category> categoryMap() {
     return categoryRepository.getAll().stream()
       .collect(Collectors.toMap(Category::getId, Function.identity()));
+  }
+
+  public List<Category> getAll() {
+    return categoryMap.values().stream().toList();
   }
 
   public Category get(Long id) {

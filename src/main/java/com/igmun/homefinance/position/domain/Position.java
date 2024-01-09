@@ -38,11 +38,11 @@ public class Position {
   }
 
   public Category getCategory() {
-    return category == null ? Category.fromTag("") : category;
+    return category == null ? Category.fromTag("Others") : category;
   }
 
   public Category getParentCategory() {
-    return parentCategory == null ? Category.fromTag("") : parentCategory;
+    return parentCategory == null ? Category.fromTag("Others") : parentCategory;
   }
 
   public enum Type {

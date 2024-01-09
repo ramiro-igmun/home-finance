@@ -52,7 +52,7 @@ public class PositionJdbcRepositoryAdapter implements PositionRepository {
 
   @Override
   public List<Position> findByCategory(Category category) {
-    return jdbcRepository.findByCategory(category.getTag()).stream().map(jdbcMapper::toPosition).toList();
+    return jdbcRepository.findByCategoryId(category.getId()).stream().map(jdbcMapper::toPosition).toList();
   }
 
   @Override

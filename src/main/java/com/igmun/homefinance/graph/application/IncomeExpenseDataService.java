@@ -19,8 +19,8 @@ public class IncomeExpenseDataService {
   private final MonthlyBalanceDataConverter monthlyBalanceObjectDataConverter;
   private final AccumulatedBalanceDataConverter accumulatedBalanceObjectDataConverter;
 
-  public ObjectData getData(LocalDate begin, LocalDate end) {
-    List<Position> positions = positionRepository.findByDateBetween(begin, end);
+  public ObjectData getData(LocalDate begin, LocalDate end, List<String> exclusions) {
+    List<Position> positions = positionRepository.findByDateBetweenExcluding(begin, end, exclusions);
     return monthlyBalanceObjectDataConverter.getData(positions).addDatasets(
       accumulatedBalanceObjectDataConverter.getData(positions).datasets());
   }

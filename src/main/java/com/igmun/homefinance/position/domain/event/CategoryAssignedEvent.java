@@ -1,6 +1,7 @@
 package com.igmun.homefinance.position.domain.event;
 
 import com.igmun.homefinance.category.domain.Category;
+import com.igmun.homefinance.position.domain.Position;
 import com.igmun.homefinance.shared.event.DomainEvent;
 import lombok.Getter;
 
@@ -15,8 +16,8 @@ public class CategoryAssignedEvent extends DomainEvent {
     this.data = data;
   }
 
-  public static CategoryAssignedEvent from(Category category) {
-    return new CategoryAssignedEvent(new Data(category.getTag()), Instant.now());
+  public static CategoryAssignedEvent from(Category category, String description) {
+    return new CategoryAssignedEvent(new Data(category.getId(), description), Instant.now());
   }
-  public record Data(String tag){}
+  public record Data(Long categoryId, String description){}
 }

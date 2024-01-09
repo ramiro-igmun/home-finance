@@ -10,11 +10,10 @@ import java.util.List;
 public interface PositionJdbcRepository extends CrudRepository<PositionJdbc, Long> {
   List<PositionJdbc> findByDescription(String description);
   List<PositionJdbc> findByDescriptionContaining(String description);
-  @Query("select * from POSITION p join CATEGORY c on p.CATEGORY_ID = c.ID where c.TAG = :category order by DATE")
-  List<PositionJdbc> findByCategory(@Param("category") String category);
+  List<PositionJdbc> findByCategoryId(Long categoryId);
   @Query("select * from POSITION p where p.DATE <= :endDate and p.DATE >= :beginDate order by DATE")
   List<PositionJdbc> findByDateBetween(@Param("beginDate") LocalDate beginDate, @Param("endDate") LocalDate endDate);
-  @Query("select * from POSITION p where p.DATE <= :endDate and p.DATE >= :beginDate and p.CATEGORY not in (:exclusions) order by DATE")
+  @Query("select * from POSITION p join CATEGORY c on p.CATEGORY_ID = c.ID where p.DATE <= :endDate and p.DATE >= :beginDate and (c.TAG is null or c.TAG not in (:exclusions)) order by DATE")
   List<PositionJdbc> findByDateBetweenExcluding(@Param("beginDate") LocalDate beginDate,
     @Param("endDate") LocalDate endDate,
     @Param("exclusions") List<String> exclusions);

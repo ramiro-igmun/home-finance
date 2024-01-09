@@ -63,4 +63,8 @@ public final class Category {
   public int hashCode() {
     return tag.hashCode();
   }
+
+  public boolean isGroup() {
+    return parentId == null;
+  }
 }

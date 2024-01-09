@@ -14,7 +14,7 @@ public class CategoryDeletedEvent extends DomainEvent {
   }
 
   public static CategoryDeletedEvent from(Category category) {
-    return new CategoryDeletedEvent(new EventData(category.getTag()), Instant.now());
+    return new CategoryDeletedEvent(new EventData(category.getId()), Instant.now());
   }
 
   @Override
@@ -22,5 +22,5 @@ public class CategoryDeletedEvent extends DomainEvent {
     return eventData;
   }
 
-  public record EventData(String tag){}
+  public record EventData(Long categoryId){}
 }

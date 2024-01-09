@@ -2,6 +2,8 @@ package com.igmun.homefinance;
 
 import com.igmun.homefinance.category.domain.Category;
 import com.igmun.homefinance.category.domain.CategoryRepository;
+import com.igmun.homefinance.categoryindex.domain.CategoryIndex;
+import com.igmun.homefinance.categoryindex.domain.CategoryIndexRepository;
 import com.igmun.homefinance.position.domain.Position;
 import com.igmun.homefinance.position.domain.PositionRepository;
 import com.igmun.homefinance.position.infrastructure.csv.RawPositionCsvDto;
@@ -22,8 +24,9 @@ public class HomeFinanceApplication {
   private final RawPositionMapper rawPositionMapper;
   private final PositionRepository positionRepository;
   private final CategoryRepository categoryRepository;
+  private final CategoryIndexRepository categoryIndexRepository;
 
-  public static void main(String[] args) {
+  public static void main(String[] args){
     SpringApplication.run(HomeFinanceApplication.class, args);
   }
 
@@ -44,5 +47,20 @@ public class HomeFinanceApplication {
       categoryRepository.save(Category.fromTag("Salary Ramiro"));
       categoryRepository.save(Category.fromTag("Salary Leticia"));
     }
+  }
+
+  public void createCategoryIndex() {
+    List<Position> positions = positionRepository.getAll();
+    positions.forEach(position -> {
+      if (position.getCategory() != null) {
+        CategoryIndex categoryIndex =
+          categoryIndexRepository.findByDescription(position.getDescription()).map(index -> {
+            new CategoryIndex(index.id(), position.getDescription(),
+              position.getCategory().getId());
+            return index;
+          }).orElse(new CategoryIndex(position.getDescription(), position.getCategory().getId()));
+        categoryIndexRepository.save(categoryIndex);
+      }
+    });
   }
 }

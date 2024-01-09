@@ -18,6 +18,11 @@ public class CategoryJdbcRepositoryAdapter implements CategoryRepository {
   private final CategoryJdbcMapper mapper;
 
   @Override
+  public Optional<Category> findById(Long id) {
+    return categoryJdbcRepository.findById(id).map(mapper::toCategory);
+  }
+
+  @Override
   public Optional<Category> findByTag(String tag) {
     return categoryJdbcRepository.findByTagIgnoreCase(tag).map(mapper::toCategory);
   }

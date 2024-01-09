@@ -29,8 +29,9 @@ public class GraphController {
 
   @GetMapping("/income-expense")
   public IncomeExpenseResponse getIncomeExpenseData(@RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate beginDate,
-                                            @RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate endDate) {
-    return new IncomeExpenseResponse(incomeExpenseDataService.getData(beginDate, endDate));
+                                                    @RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate endDate,
+                                                    @RequestParam(required = false, defaultValue = "") List<String> exclusions) {
+    return new IncomeExpenseResponse(incomeExpenseDataService.getData(beginDate, endDate, exclusions));
   }
 
   @GetMapping("/category-expense")
