@@ -6,11 +6,7 @@ import lombok.Builder;
 import lombok.Getter;
 
 @Builder
-@Getter
-public final class MonthlySummary {
-  private final int year;
-  private final List<CategorySummary> summary;
-
+public record  MonthlySummary(int year, List<CategorySummary> summary) {
 
   @Builder
   public record CategorySummary(

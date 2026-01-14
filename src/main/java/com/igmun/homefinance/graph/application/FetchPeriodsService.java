@@ -2,6 +2,7 @@ package com.igmun.homefinance.graph.application;
 
 import com.igmun.homefinance.graph.domain.TimePeriod;
 import com.igmun.homefinance.position.domain.PositionRepository;
+import java.util.stream.IntStream;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -20,39 +21,23 @@ public class FetchPeriodsService {
     return getTimePeriods(beginDate, endDate);
   }
 
-  private static ArrayList<TimePeriod> getTimePeriods(LocalDate beginDate, LocalDate endDate) {
-    ArrayList<TimePeriod> timePeriods = new ArrayList<>();
-    Period period = Period.between(beginDate, endDate);
-    long months = period.toTotalMonths() + (period.getDays() > 0 ? 1 : 0);
-    int yearMonths = beginDate.getMonthValue();
-    int year = beginDate.getYear();
-    TimePeriod yearPeriod = getYearPeriod(year);
-    timePeriods.add(yearPeriod);
-    for (int i = 1; i <= months; i++) {
-      if (yearMonths >= 13) {
-        yearMonths = 1;
-        timePeriods.add(getYearPeriod(++year));
-      }
-      Month month = Month.of(yearMonths);
-      YearMonth yearMonth = YearMonth.of(year, yearMonths);
-      TimePeriod timePeriod = new TimePeriod(
-        year + " " + month.toString(),
+  private List<TimePeriod> getTimePeriods(LocalDate beginDate, LocalDate endDate) {
+    List<TimePeriod> timePeriods = new ArrayList<>();
+    int totalMonths = (int) beginDate.until(endDate).toTotalMonths() + 1;
+    IntStream.range(0, totalMonths).forEach(i -> {
+      LocalDate date = beginDate.plusMonths(i);
+      YearMonth yearMonth = YearMonth.from(date);
+      timePeriods.add(new TimePeriod(
+        yearMonth.getYear() + " " + yearMonth.getMonth().toString(),
         yearMonth.atDay(1).toString(),
-        yearMonth.atEndOfMonth().toString());
-      timePeriods.add(timePeriod);
-      yearMonths++;
-    }
+        yearMonth.atEndOfMonth().toString()));
+      if (i % 12 == 0) {
+        timePeriods.add(getYearPeriod(yearMonth.getYear()));
+      }
+    });
     return timePeriods;
-  }
 
-  //Gets a time period for each year between beginDate and endDate
-//  private static List<TimePeriod> getTimePeriods(LocalDate beginDate, LocalDate endDate) {
-//    List<TimePeriod> timePeriods = new ArrayList<>();
-//    for (int year = beginDate.getYear(); year <= endDate.getYear(); year++) {
-//      timePeriods.add(getYearPeriod(year));
-//    }
-//    return timePeriods;
-//  }
+  }
 
   private static TimePeriod getYearPeriod(int year) {
     LocalDate startOfYear = Year.of(year).atMonthDay(MonthDay.of(1, 1));

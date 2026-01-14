@@ -19,6 +19,10 @@ public interface PositionJdbcRepository extends CrudRepository<PositionJdbc, Lon
     @Param("exclusions") List<String> exclusions);
   @Query("select top 1 * from POSITION order by DATE")
   PositionJdbc getOldestPosition();
+  @Query("select top 1 * from POSITION where account = :account order by DATE")
+  PositionJdbc getOldestPosition(@Param("account") String account);
   @Query("select top 1 * from POSITION order by DATE desc")
   PositionJdbc getNewestPosition();
+  @Query("select top 1 * from POSITION where account = :account order by DATE desc")
+  PositionJdbc getNewestPosition(@Param("account") String account);
 }

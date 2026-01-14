@@ -3,6 +3,7 @@ package com.igmun.homefinance.position.application;
 import com.igmun.homefinance.position.domain.Balance;
 import com.igmun.homefinance.position.domain.Position;
 import com.igmun.homefinance.position.domain.PositionRepository;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -14,8 +15,8 @@ import java.util.function.BiFunction;
 public class BalanceService {
   private final PositionRepository positionRepository;
 
-  public Balance getBalance(LocalDate beginDate, LocalDate endDate) {
-    return positionRepository.findByDateBetween(beginDate, endDate).stream().reduce(
+  public Balance getBalance(LocalDate beginDate, LocalDate endDate, List<String> exclusions) {
+    return positionRepository.findByDateBetweenExcluding(beginDate, endDate, exclusions).stream().reduce(
       new Balance(),
       accumulator(),
       (balance, balance2) -> new Balance(balance.income().add(balance2.income()), balance.expense().add(balance2.expense()))

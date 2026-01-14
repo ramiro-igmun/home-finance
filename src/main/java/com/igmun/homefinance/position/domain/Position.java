@@ -11,30 +11,44 @@ import java.time.LocalDate;
 
 @Getter
 @NoArgsConstructor
-@AllArgsConstructor
 public class Position {
   private Long id;
   private LocalDate date;
   private BigDecimal amount = BigDecimal.ZERO;
+
   @Setter
   private Category category = Category.fromTag("");
   @Setter
   private Category parentCategory = Category.fromTag("");
   private Type type;
   private String description = "";
+  private String account = "";
 
-  public static Position createPosition(LocalDate date, BigDecimal amount, String description) {
+  public static Position createPosition(LocalDate date, BigDecimal amount, String description, String account) {
     Position position = new Position();
     position.date = date;
     position.amount = amount;
-    position.description = description;
+    position.description = description.trim();
     position.type = Type.fromAmount(amount);
+    position.account = account;
     return position;
   }
 
+  public Position(Long id, LocalDate date, BigDecimal amount, Category category,
+    Category parentCategory, Type type, String description, String account) {
+    this.id = id;
+    this.date = date;
+    this.amount = amount;
+    this.category = category;
+    this.parentCategory = parentCategory;
+    this.type = type;
+    this.description = description.trim();
+    this.account = account;
+  }
+
+
   public void unAssignCategory() {
-    this.category = null;
-    this.parentCategory = null;
+    this.category = new Category(1L, null, null);
   }
 
   public Category getCategory() {

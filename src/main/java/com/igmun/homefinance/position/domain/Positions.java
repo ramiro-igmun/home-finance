@@ -21,8 +21,8 @@ public final class Positions {
     List<Position> basePositions = Stream.iterate(beginDate, date -> date.plusDays(1))
       .limit(ChronoUnit.DAYS.between(beginDate, endDate) + 1)
       .flatMap(date -> Stream.of(
-        Position.createPosition(date, new BigDecimal("-0.00000001"), ""),
-        Position.createPosition(date, BigDecimal.ZERO, ""))
+        Position.createPosition(date, new BigDecimal("-0.00000001"), "", ""),
+        Position.createPosition(date, BigDecimal.ZERO, "", ""))
       ).toList();
     return Stream.concat(basePositions.stream(), positions.stream()).sorted(Comparator.comparing(Position::getDate)).toList();
   }

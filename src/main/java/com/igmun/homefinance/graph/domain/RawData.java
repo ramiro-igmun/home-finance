@@ -4,6 +4,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import lombok.Builder;
 
 public record RawData(Map<Series, Map<String, Double>> data) {
 
@@ -17,13 +18,10 @@ public record RawData(Map<Series, Map<String, Double>> data) {
     return new RawData(currentData);
   }
 
+  @Builder
   public record Series(String label, String classifier, Map<String, String> properties) {
     public Series(String label) {
       this(label, "", Collections.emptyMap());
-    }
-
-    public Series(String label, String classifier) {
-      this(label, classifier, Collections.emptyMap());
     }
 
     @Override public boolean equals(Object o) {

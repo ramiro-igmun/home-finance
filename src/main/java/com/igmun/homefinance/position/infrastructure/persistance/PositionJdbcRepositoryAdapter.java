@@ -71,7 +71,17 @@ public class PositionJdbcRepositoryAdapter implements PositionRepository {
   }
 
   @Override
+  public Position getOldestPosition(String account) {
+    return jdbcMapper.toPosition(jdbcRepository.getOldestPosition(account));
+  }
+
+  @Override
   public Position getNewestPosition() {
     return jdbcMapper.toPosition(jdbcRepository.getNewestPosition());
+  }
+
+  @Override
+  public Position getNewestPosition(String account) {
+    return jdbcMapper.toPosition(jdbcRepository.getNewestPosition(account));
   }
 }

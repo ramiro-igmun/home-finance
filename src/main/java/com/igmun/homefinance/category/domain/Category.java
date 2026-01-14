@@ -45,6 +45,10 @@ public final class Category {
     subCategories.add(new Category(null, tag, color, Collections.emptySet(), id));
   }
 
+  public Category subCategoryFromTag(String tag) {
+    return new Category(null, tag, color, Collections.emptySet(), id);
+  }
+
   public Set<Category> getSubCategories() {
     return Collections.unmodifiableSet(subCategories);
   }

@@ -10,7 +10,8 @@ import java.util.Map;
 import java.util.stream.Collectors;
 import org.springframework.stereotype.Component;
 
-@Component public class GroupExpenseDataConverter
+@Component
+public class GroupExpenseDataConverter
   extends PrimitiveDataConverter<GroupExpenseDataExtractor> {
 
   private final CategoryRepository categoryRepository;
@@ -21,7 +22,8 @@ import org.springframework.stereotype.Component;
     this.categoryRepository = categoryRepository;
   }
 
-  @Override public PrimitiveData getData(List<Position> positions) {
+  @Override
+  public PrimitiveData getData(List<Position> positions) {
     Map<String, String> categoryColorMap = categoryRepository.getAll().stream()
       .collect(Collectors.toMap(Category::getTag, Category::getColor));
 

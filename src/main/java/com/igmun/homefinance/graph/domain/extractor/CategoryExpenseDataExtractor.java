@@ -17,12 +17,11 @@ public class CategoryExpenseDataExtractor implements RawDataExtractor {
   public RawData extractData(List<Position> positions) {
 
     return new RawData(positions.stream()
-      .filter(position -> Position.Type.INCOME != position.getType())
-      .collect(Collectors.groupingBy(position -> new RawData.Series(
-        position.getCategory().getTag(),
-        position.getParentCategory().getTag(),
-        Map.of("color", position.getCategory().getColor())
-        ),
+      .filter(position -> Position.Type.EXPENSE == position.getType())
+      .collect(Collectors.groupingBy(position -> RawData.Series.builder()
+          .label(position.getParentCategory().getTag())
+          .classifier(position.getParentCategory().getTag())
+          .properties(Map.of("color", position.getCategory().getColor())).build(),
         Collectors.groupingBy(
           position -> YearMonth.of(position.getDate().getYear(), position.getDate().getMonth()).atDay(1).toString(),
           LinkedHashMap::new,

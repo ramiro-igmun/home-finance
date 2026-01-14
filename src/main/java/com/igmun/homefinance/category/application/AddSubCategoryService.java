@@ -16,8 +16,7 @@ public class AddSubCategoryService {
   public void addSubCategory(String parentTag, String childTag) {
     Category category = categoryRepository.findByTag(parentTag)
       .orElseThrow(NoSuchElementException::new);
-    category.addSubCategory(childTag);
-    categoryRepository.save(category);
+    categoryRepository.save(category.subCategoryFromTag(childTag));
   }
 
 }

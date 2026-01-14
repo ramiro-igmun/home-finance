@@ -7,6 +7,6 @@ import org.springframework.stereotype.Component;
 public class RawPositionMapper {
   public Position fromRawPosition(RawPositionCsvDto rawPosition) {
     return Position.createPosition(rawPosition.getValueDate(), rawPosition.getAmount(),
-      rawPosition.getDescription());
+      rawPosition.getDescription(), rawPosition.getAccount());
   }
 }
