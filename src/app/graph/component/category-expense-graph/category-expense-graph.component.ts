@@ -2,7 +2,7 @@ import {Component, EventEmitter, Output} from '@angular/core';
 import {Chart} from "chart.js/auto";
 import {PositionType} from "../../../positions/model/Position";
 import {GraphHttpService} from "../../services/graph-http.service";
-import {PeriodsService} from "../../../shared/services/periods.service";
+import {FilterService} from "../../../shared/services/filter.service";
 import {takeUntilDestroyed} from "@angular/core/rxjs-interop";
 import {map} from "rxjs";
 import {ChartType, LegendItem} from "chart.js";
@@ -19,14 +19,15 @@ export class CategoryExpenseGraphComponent {
   private chart: Chart<ChartType, { x: string; y: number }[], unknown> | undefined;
 
   constructor(private graphHttpService: GraphHttpService,
-              private periodsService: PeriodsService) {
-    this.periodsService.selectedPeriod.pipe(
+              private filterService: FilterService) {
+    this.filterService.filter.pipe(
       takeUntilDestroyed(),
-    ).subscribe(({start, end}) => this.loadGraphicData(start, end));
+    ).subscribe(({exclusions, timePeriod: {start, end}}) =>
+      this.loadGraphicData(start, end, exclusions));
   }
 
-  loadGraphicData(beginDate: string, endDate: string) {
-    this.graphHttpService.getExpenseData(beginDate, endDate)
+  loadGraphicData(beginDate: string, endDate: string, exclusions: string[] = []) {
+    this.graphHttpService.getExpenseData(beginDate, endDate, exclusions)
       .pipe(
         map(value => value.data)
       )

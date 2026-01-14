@@ -14,6 +14,19 @@
   </mat-card>
 </div>
 
+<div class="grid grid-cols-1 gap-4 px-4 pb-4 graphic-row">
+  <mat-accordion>
+    <mat-expansion-panel hideToggle>
+      <mat-expansion-panel-header>
+        <mat-panel-title>
+          Income Summary
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+      <app-income-summary></app-income-summary>
+    </mat-expansion-panel>
+  </mat-accordion>
+</div>
+
 <div class="grid grid-cols-3 gap-4 px-4 pb-4 graphic-row">
   <mat-card #expense class="col-span-2 h-fit">
     <app-category-expense-graph (renderComplete)="onExpenseRendered()"></app-category-expense-graph>
@@ -27,7 +40,14 @@
 </div>
 
 <div class="grid grid-cols-1 gap-4 px-4 graphic-row">
-  <mat-card class="col-span-1 h-fit">
-    <app-expenses-summary></app-expenses-summary>
-  </mat-card>
+  <mat-accordion>
+    <mat-expansion-panel hideToggle>
+      <mat-expansion-panel-header>
+        <mat-panel-title>
+          Expenses Summary
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+        <app-expenses-summary></app-expenses-summary>
+    </mat-expansion-panel>
+  </mat-accordion>
 </div>

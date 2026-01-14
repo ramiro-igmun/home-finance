@@ -33,8 +33,14 @@ import {CdkTableModule} from "@angular/cdk/table";
 import { CategoryExpenseGraphComponent } from './graph/component/category-expense-graph/category-expense-graph.component';
 import { SubCategoriesPageComponent } from './category/pages/sub-categories-page/sub-categories-page.component';
 import { ReplaceSpacePipe } from './shared/pipes/add-underscore.pipe';
-import { ExpensesSummaryComponent } from './dashboard/components/expenses-summary/expenses-summary.component';
 import { GroupPieComponent } from './graph/component/group-pie/group-pie.component';
+import { SummaryComponent } from './dashboard/components/summary/summary.component';
+import { CategoryExclusionsComponent } from './category/components/category-exclusions/category-exclusions.component';
+import {MatCheckboxModule} from "@angular/material/checkbox";
+import {MatMenuModule} from "@angular/material/menu";
+import { ExpensesSummaryComponent } from './dashboard/components/expenses-summary/expenses-summary.component';
+import { IncomeSummaryComponent } from './dashboard/components/income-summary/income-summary.component';
+import {MatExpansionModule} from "@angular/material/expansion";
 
 @NgModule({
   declarations: [
@@ -54,8 +60,11 @@ import { GroupPieComponent } from './graph/component/group-pie/group-pie.compone
     CategoryExpenseGraphComponent,
     SubCategoriesPageComponent,
     ReplaceSpacePipe,
-    ExpensesSummaryComponent,
     GroupPieComponent,
+    SummaryComponent,
+    CategoryExclusionsComponent,
+    ExpensesSummaryComponent,
+    IncomeSummaryComponent,
   ],
   imports: [
     BrowserModule,
@@ -75,7 +84,10 @@ import { GroupPieComponent } from './graph/component/group-pie/group-pie.compone
     FormsModule,
     MatCardModule,
     MatSelectModule,
-    CdkTableModule
+    CdkTableModule,
+    MatCheckboxModule,
+    MatMenuModule,
+    MatExpansionModule
   ],
   providers: [],
   bootstrap: [AppComponent]

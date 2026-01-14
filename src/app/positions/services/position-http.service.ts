@@ -17,8 +17,8 @@ export class PositionHttpService {
     );
   }
 
-  public getBalance(beginDate: string, endDate: string): Observable<Balance> {
-    return this.httpClient.get<Balance>(`${this.url}/balance`, {params: {beginDate, endDate}});
+  public getBalance(beginDate: string, endDate: string, exclusions: string[] = []): Observable<Balance> {
+    return this.httpClient.get<Balance>(`${this.url}/balance`, {params: {beginDate, endDate, exclusions}});
   }
 
   public assignCategory(body: {tag: string, description: string}): Observable<void> {

@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import {PositionHttpService} from "./position-http.service";
 import {filter, Observable, of, shareReplay, switchMap} from "rxjs";
 import {Position} from "../model/Position";
-import {PeriodsService} from "../../shared/services/periods.service";
+import {FilterService} from "../../shared/services/filter.service";
 
 
 @Injectable({
@@ -13,7 +13,7 @@ export class PositionService {
   private positions$: Observable<Position[]> = of([]);
 
   constructor(private positionHttpService: PositionHttpService,
-              private periodsService: PeriodsService) {
+              private periodsService: FilterService) {
     this.loadPositions();
   }
 

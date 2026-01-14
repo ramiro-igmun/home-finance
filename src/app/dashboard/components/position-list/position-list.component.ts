@@ -3,7 +3,7 @@ import {BehaviorSubject, map, Observable, of, switchMap} from "rxjs";
 import {Position, PositionType} from "../../../positions/model/Position";
 import {PositionService} from "../../../positions/services/position.service";
 import {takeUntilDestroyed} from "@angular/core/rxjs-interop";
-import {PeriodsService} from "../../../shared/services/periods.service";
+import {FilterService} from "../../../shared/services/filter.service";
 
 export interface PositionFilter {
   type?: PositionType;
@@ -26,7 +26,7 @@ export class PositionListComponent {
     this.filter$.next(filter);
   }
 
-  constructor(private positionService: PositionService, private periodService: PeriodsService) {
+  constructor(private positionService: PositionService, private periodService: FilterService) {
     this.positions$ = this.filter$.pipe(
       switchMap(({type, date}) => this.positionService.positions.pipe(
         map(positions => positions.filter(position =>

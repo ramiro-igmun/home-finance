@@ -1,6 +1,6 @@
 import {Component, EventEmitter, OnDestroy, Output} from '@angular/core';
 import {GraphHttpService} from "../../services/graph-http.service";
-import {PeriodsService} from "../../../shared/services/periods.service";
+import {FilterService} from "../../../shared/services/filter.service";
 import {filter, map} from "rxjs";
 import {takeUntilDestroyed} from "@angular/core/rxjs-interop";
 import {Chart, ChartEvent} from "chart.js/auto";
@@ -23,21 +23,21 @@ export class IncomeExpenseGraphComponent implements OnDestroy {
   private chart: Chart<ChartType, { x: string; y: number }[], unknown> | undefined;
 
   constructor(private graphHttpService: GraphHttpService,
-              private periodsService: PeriodsService) {
-    this.periodsService.selectedPeriod.pipe(
+              private filterService: FilterService) {
+    this.filterService.filter.pipe(
       takeUntilDestroyed(),
-      filter(({start, end}) =>
+      filter(({timePeriod: {start, end}}) =>
         !!start && !!end &&
         (intervalToDuration({start: new Date(start), end: new Date(end)}).months || 0)  > 1)
-    ).subscribe(({start, end}) => this.loadGraphicData(start, end));
+    ).subscribe(({timePeriod: {start, end}, exclusions}) => this.loadGraphicData(start, end, exclusions));
   }
 
   ngOnDestroy(): void {
     this.chart?.destroy();
   }
 
-  loadGraphicData(beginDate: string, endDate: string) {
-    this.graphHttpService.getIncomeExpenseData(beginDate, endDate)
+  loadGraphicData(beginDate: string, endDate: string, exclusions: string[] = []) {
+    this.graphHttpService.getIncomeExpenseData(beginDate, endDate, exclusions)
       .pipe(
         map(value => value.data)
       )

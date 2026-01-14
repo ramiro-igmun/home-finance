@@ -1,5 +1,5 @@
 import {Component} from '@angular/core';
-import {TimePeriod, PeriodsService} from "../../services/periods.service";
+import {TimePeriod, FilterService} from "../../services/filter.service";
 import {map, Observable, of, skip, tap} from "rxjs";
 import {FormControl} from "@angular/forms";
 import {takeUntilDestroyed} from "@angular/core/rxjs-interop";
@@ -14,7 +14,7 @@ export class SelectPeriodComponent {
   options$: Observable<TimePeriod[]> = of([]);
   selectControl = new FormControl();
 
-  constructor(private periodsService: PeriodsService) {
+  constructor(private periodsService: FilterService) {
     this.options$ = this.periodsService.periods.pipe(
       map(periods => periods.filter(period =>  period.name.length === 4)),
       tap(periods => this.selectControl.setValue(periods.find(value => value.name === '2023')))

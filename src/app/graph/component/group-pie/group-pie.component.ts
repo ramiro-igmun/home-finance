@@ -1,5 +1,5 @@
 import {Component, EventEmitter, Output} from '@angular/core';
-import {PeriodsService} from "../../../shared/services/periods.service";
+import {FilterService} from "../../../shared/services/filter.service";
 import {GraphHttpService} from "../../services/graph-http.service";
 import {Chart} from "chart.js/auto";
 import {ChartType} from "chart.js";
@@ -16,13 +16,13 @@ export class GroupPieComponent {
   private chart: Chart<ChartType, { x: string; y: number }[], unknown> | undefined;
 
   constructor(private graphHttpService: GraphHttpService,
-              private periodsService: PeriodsService) {
-    this.periodsService.selectedPeriod.subscribe(({start, end}) =>
-      this.loadGraphicData(start, end));
+              private filterService: FilterService) {
+    this.filterService.filter.subscribe(({timePeriod: {start, end}, exclusions}) =>
+      this.loadGraphicData(start, end, exclusions));
   }
 
-  private loadGraphicData(start: string, end: string) {
-    this.graphHttpService.getGroupPieData(start, end).pipe(
+  private loadGraphicData(start: string, end: string, exclusions: string[] = []) {
+    this.graphHttpService.getGroupPieData(start, end, exclusions).pipe(
       map(value => value.data)
     ).subscribe(data => {
       this.chart?.destroy();

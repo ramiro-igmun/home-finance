@@ -1,6 +1,6 @@
 import {AfterViewChecked, Component, ElementRef, ViewChild} from '@angular/core';
 import {PositionType} from "../../../positions/model/Position";
-import {PeriodsService, TimePeriod} from "../../../shared/services/periods.service";
+import {FilterService, TimePeriod} from "../../../shared/services/filter.service";
 import {map, Observable, tap} from "rxjs";
 
 @Component({

@@ -1,7 +1,11 @@
 <mat-toolbar>
   <span class="text-3xl">Home Finance</span>
   <app-select-period></app-select-period>
+  <button class="ml-auto" mat-button [matMenuTriggerFor]="menu">Exclusions</button>
 </mat-toolbar>
+<mat-menu #menu="matMenu">
+  <app-category-exclusions (click)="$event.stopPropagation()"></app-category-exclusions>
+</mat-menu>
 <mat-sidenav-container class="example-container h-screen">
   <mat-sidenav mode="side" opened>
     <mat-nav-list>

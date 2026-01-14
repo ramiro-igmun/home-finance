@@ -1,0 +1,99 @@
+<div *ngIf="summary" class="flex-col items-start">
+  <table mat-table [dataSource]="summary" class="mb-4 text-xs">
+    <ng-container matColumnDef="category">
+      <th mat-header-cell *matHeaderCellDef>Category</th>
+      <td mat-cell *matCellDef="let row">
+        <span [class.font-bold]="row.isGroup">{{row.category}}</span>
+      </td>
+    </ng-container>
+    <ng-container matColumnDef="january">
+      <th mat-header-cell *matHeaderCellDef>January</th>
+      <td mat-cell *matCellDef="let row">
+        <span [class.font-bold]="row.isGroup">{{row.january}}</span>
+      </td>
+    </ng-container>
+    <ng-container matColumnDef="february">
+      <th mat-header-cell *matHeaderCellDef>February</th>
+      <td mat-cell *matCellDef="let row">
+        <span [class.font-bold]="row.isGroup">{{row.february}}</span>
+      </td>
+    </ng-container>
+    <ng-container matColumnDef="march">
+      <th mat-header-cell *matHeaderCellDef>March</th>
+      <td mat-cell *matCellDef="let row">
+        <span [class.font-bold]="row.isGroup">{{row.march}}</span>
+      </td>
+    </ng-container>
+    <ng-container matColumnDef="april">
+      <th mat-header-cell *matHeaderCellDef>April</th>
+      <td mat-cell *matCellDef="let row">
+        <span [class.font-bold]="row.isGroup">{{row.april}}</span>
+      </td>
+    </ng-container>
+    <ng-container matColumnDef="may">
+      <th mat-header-cell *matHeaderCellDef>May</th>
+      <td mat-cell *matCellDef="let row">
+        <span [class.font-bold]="row.isGroup">{{row.may}}</span>
+      </td>
+    </ng-container>
+    <ng-container matColumnDef="june">
+      <th mat-header-cell *matHeaderCellDef>June</th>
+      <td mat-cell *matCellDef="let row">
+        <span [class.font-bold]="row.isGroup">{{row.june}}</span>
+      </td>
+    </ng-container>
+    <ng-container matColumnDef="july">
+      <th mat-header-cell *matHeaderCellDef>July</th>
+      <td mat-cell *matCellDef="let row">
+        <span [class.font-bold]="row.isGroup">{{row.july}}</span>
+      </td>
+    </ng-container>
+    <ng-container matColumnDef="august">
+      <th mat-header-cell *matHeaderCellDef>August</th>
+      <td mat-cell *matCellDef="let row">
+        <span [class.font-bold]="row.isGroup">{{row.august}}</span>
+      </td>
+    </ng-container>
+    <ng-container matColumnDef="september">
+      <th mat-header-cell *matHeaderCellDef>September</th>
+      <td mat-cell *matCellDef="let row">
+        <span [class.font-bold]="row.isGroup">{{row.september}}</span>
+      </td>
+    </ng-container>
+    <ng-container matColumnDef="october">
+      <th mat-header-cell *matHeaderCellDef>October</th>
+      <td mat-cell *matCellDef="let row">
+        <span [class.font-bold]="row.isGroup">{{row.october}}</span>
+      </td>
+    </ng-container>
+    <ng-container matColumnDef="november">
+      <th mat-header-cell *matHeaderCellDef>November</th>
+      <td mat-cell *matCellDef="let row">
+        <span [class.font-bold]="row.isGroup">{{row.november}}</span>
+      </td>
+    </ng-container>
+    <ng-container matColumnDef="december">
+      <th mat-header-cell *matHeaderCellDef>December</th>
+      <td mat-cell *matCellDef="let row">
+        <span [class.font-bold]="row.isGroup">{{row.december}}</span>
+      </td>
+    </ng-container>
+    <ng-container matColumnDef="monthlyAverage">
+      <th mat-header-cell *matHeaderCellDef>Monthly Average</th>
+      <td mat-cell *matCellDef="let row">
+        <span [class.font-bold]="row.isGroup">{{row.monthlyAverage}}</span>
+      </td>
+    </ng-container>
+    <ng-container matColumnDef="total">
+      <th mat-header-cell *matHeaderCellDef>Total</th>
+      <td mat-cell *matCellDef="let row">
+        <span [class.font-bold]="row.isGroup">{{row.total}}</span>
+      </td>
+    </ng-container>
+    <tr mat-header-row *matHeaderRowDef="columnsToDisplay"></tr>
+    <tr mat-row *matRowDef="let row; columns: columnsToDisplay"
+        [style.border-color]="row.color"
+        [style.background-color]="row.isGroup ? '#f1f1f1' : ''"
+        style="border-style: solid; border-left-width: 5px"></tr>
+  </table>
+</div>

@@ -1,0 +1,12 @@
+<div class="flex flex-col pr-10">
+  <div *ngFor="let category of categories" class="mb-4">
+    <mat-checkbox [(ngModel)]="category.checked" (change)="onCheckboxChange(category, $event.checked)">
+      {{ category.tag }}
+    </mat-checkbox>
+    <div class="ml-4" *ngFor="let subCategory of category.subCategories">
+      <mat-checkbox [(ngModel)]="subCategory.checked" (change)="onCheckboxChange(subCategory, $event.checked)">
+        {{ subCategory.tag }}
+      </mat-checkbox>
+    </div>
+  </div>
+</div>

@@ -1,7 +1,7 @@
 import {Component} from '@angular/core';
 import {PositionHttpService} from "../../../positions/services/position-http.service";
 import {Balance} from "../../../shared/model/Balance";
-import {TimePeriod, PeriodsService} from "../../../shared/services/periods.service";
+import {TimePeriod, FilterService} from "../../../shared/services/filter.service";
 import {Observable, shareReplay, switchMap} from "rxjs";
 import {takeUntilDestroyed} from "@angular/core/rxjs-interop";
 
@@ -13,15 +13,13 @@ import {takeUntilDestroyed} from "@angular/core/rxjs-interop";
 export class BalanceComponent {
 
   balance$: Observable<Balance>;
-  period$: Observable<TimePeriod>;
 
-  constructor(private positionHttpService: PositionHttpService,
-              private periodsService:PeriodsService) {
-    this.period$ = this.periodsService.selectedPeriod.pipe(
-      takeUntilDestroyed()
-    );
-    this.balance$ = this.period$.pipe(
-      switchMap(({start, end}) => this.positionHttpService.getBalance(start, end)),
+  constructor(positionHttpService: PositionHttpService,
+              filterService:FilterService) {
+    const filter$ = filterService.filter.pipe(takeUntilDestroyed());
+    this.balance$ = filter$.pipe(
+      switchMap(({timePeriod: {start, end}, exclusions}) =>
+        positionHttpService.getBalance(start, end, exclusions)),
       shareReplay(1)
     );
   }

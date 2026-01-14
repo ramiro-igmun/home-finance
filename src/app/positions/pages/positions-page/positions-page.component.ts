@@ -1,5 +1,15 @@
 import {Component, OnInit} from '@angular/core';
-import {filter, map, Observable, of, shareReplay, startWith, tap} from "rxjs";
+import {
+  BehaviorSubject,
+  filter,
+  map,
+  Observable,
+  of,
+  shareReplay,
+  startWith,
+  switchMap,
+  tap
+} from "rxjs";
 import {Position, PositionType} from "../../model/Position";
 import {PositionHttpService} from "../../services/position-http.service";
 import {MatDialog} from "@angular/material/dialog";
@@ -17,6 +27,7 @@ export class PositionsPageComponent implements OnInit {
   categories$: Observable<string[]> = of([]);
   expenses$: Observable<number> = of(1);
   income$: Observable<number> = of(1);
+  filterOthers$: BehaviorSubject<boolean> = new BehaviorSubject(false);
 
   constructor(private positionService: PositionService,
               private positionHttpService: PositionHttpService,
@@ -32,7 +43,11 @@ export class PositionsPageComponent implements OnInit {
   }
 
   populatePositions() {
-    this.positions$ = this.positionService.positions
+    this.positions$ = this.filterOthers$.pipe(
+      switchMap(filterOthers => this.positionService.positions.pipe(
+        map(positions => filterOthers ? positions.filter(position => position.category === 'OTHER') : positions)
+      ))
+    );
     this.expenses$ = this.positions$.pipe(
       map(positions => positions
         .filter(position => position.type == PositionType.EXPENSE)
@@ -49,6 +64,11 @@ export class PositionsPageComponent implements OnInit {
     );
   }
 
+  filterPositions(event: Event) {
+    const target = event.target as HTMLInputElement;
+    this.filterOthers$.next(target.checked);
+  }
+
   onSelectCategory({category, description}: {category:string , description: string}) {
     this.positionHttpService.assignCategory({tag: category, description}).subscribe(_ => {
       this.positionService.loadPositions();
@@ -56,4 +76,5 @@ export class PositionsPageComponent implements OnInit {
     })
   }
 
+  protected readonly HTMLInputElement = HTMLInputElement;
 }
