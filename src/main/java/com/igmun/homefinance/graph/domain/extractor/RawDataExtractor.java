@@ -25,7 +25,7 @@ public interface RawDataExtractor {
     int year = getYear(positions);
     for (Month month : Month.values()) {
       if (!existingMonths.contains(month)) {
-        completePositions.add(Position.createPosition(LocalDate.of(year, month, 1), BigDecimal.ZERO, "", ""));
+        completePositions.add(Position.createPosition(LocalDate.of(year, month, 1), BigDecimal.ZERO, "", null));
       }
     }
     return completePositions;

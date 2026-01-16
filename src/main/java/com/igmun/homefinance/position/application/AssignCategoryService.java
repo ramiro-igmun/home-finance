@@ -22,7 +22,7 @@ public class AssignCategoryService {
   public void assignCategory(String description, String tag) {
     Category category = categoryRepository.findByTag(tag)
       .orElseThrow(NoSuchElementException::new);
-    positionRepository.findByDescriptionContaining(description).forEach(position -> {
+    positionRepository.findByDescription(description).forEach(position -> {
       position.setCategory(category);
       positionRepository.save(position);
     });

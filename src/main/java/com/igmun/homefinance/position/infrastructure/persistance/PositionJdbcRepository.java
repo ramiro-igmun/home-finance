@@ -13,16 +13,16 @@ public interface PositionJdbcRepository extends CrudRepository<PositionJdbc, Lon
   List<PositionJdbc> findByCategoryId(Long categoryId);
   @Query("select * from POSITION p where p.DATE <= :endDate and p.DATE >= :beginDate order by DATE")
   List<PositionJdbc> findByDateBetween(@Param("beginDate") LocalDate beginDate, @Param("endDate") LocalDate endDate);
-  @Query("select * from POSITION p join CATEGORY c on p.CATEGORY_ID = c.ID where p.DATE <= :endDate and p.DATE >= :beginDate and (c.TAG is null or c.TAG not in (:exclusions)) order by DATE")
+  @Query("select p.* from POSITION p join CATEGORY c on p.CATEGORY_ID = c.ID where p.DATE <= :endDate and p.DATE >= :beginDate and (c.TAG is null or c.TAG not in (:exclusions)) order by DATE")
   List<PositionJdbc> findByDateBetweenExcluding(@Param("beginDate") LocalDate beginDate,
     @Param("endDate") LocalDate endDate,
     @Param("exclusions") List<String> exclusions);
   @Query("select top 1 * from POSITION order by DATE")
   PositionJdbc getOldestPosition();
-  @Query("select top 1 * from POSITION where account = :account order by DATE")
-  PositionJdbc getOldestPosition(@Param("account") String account);
+  @Query("select top 1 * from POSITION where ACCOUNT_ID = :accountId order by DATE")
+  PositionJdbc getOldestPositionByAccountId(@Param("accountId") Long accountId);
   @Query("select top 1 * from POSITION order by DATE desc")
   PositionJdbc getNewestPosition();
-  @Query("select top 1 * from POSITION where account = :account order by DATE desc")
-  PositionJdbc getNewestPosition(@Param("account") String account);
+  @Query("select top 1 * from POSITION where ACCOUNT_ID = :accountId order by DATE desc")
+  PositionJdbc getNewestPositionByAccountId(@Param("accountId") Long accountId);
 }

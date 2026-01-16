@@ -10,6 +10,7 @@ import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.databind.DeserializationContext;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.deser.std.NumberDeserializers;
+import com.igmun.homefinance.position.infrastructure.dto.RawPosition;
 import lombok.Data;
 
 import java.io.IOException;
@@ -19,7 +20,7 @@ import java.time.LocalDate;
 @Data
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class RawPositionCsvDto {
+public class RawPositionCsvDto implements RawPosition {
   @JsonAlias({"fecha"})
   @JsonFormat(pattern = "dd/MM/yyyy")
   private LocalDate date;

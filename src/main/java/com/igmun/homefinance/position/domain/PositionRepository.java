@@ -21,7 +21,7 @@ public interface PositionRepository {
 
   List<Position> findByDateBetween(LocalDate beginDate, LocalDate endDate);
   Position getOldestPosition();
-  Position getOldestPosition(String account);
+  Position getOldestPosition(Long accountId);
   Position getNewestPosition();
-  Position getNewestPosition(String account);
+  Position getNewestPosition(Long accountId);
 }

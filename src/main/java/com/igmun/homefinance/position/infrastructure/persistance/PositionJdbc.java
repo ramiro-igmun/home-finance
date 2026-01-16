@@ -20,5 +20,5 @@ public class PositionJdbc {
   private final Long categoryId;
   private final Position.Type type;
   private final String description;
-  private final String account;
+  private final Long accountId;
 }

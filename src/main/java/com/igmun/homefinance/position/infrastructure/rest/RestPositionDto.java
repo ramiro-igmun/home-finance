@@ -1,8 +1,5 @@
 package com.igmun.homefinance.position.infrastructure.rest;
 
-import com.fasterxml.jackson.annotation.JsonFormat;
-
-import java.time.Instant;
 import java.time.LocalDate;
 
 public record RestPositionDto(
@@ -11,6 +8,8 @@ public record RestPositionDto(
   String categoryGroup,
   String category,
   String type,
-  String description
+  String description,
+  Long accountId,
+  String accountName
 ) {
 }

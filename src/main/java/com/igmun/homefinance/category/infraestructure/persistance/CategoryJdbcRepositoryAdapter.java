@@ -4,23 +4,31 @@ import com.igmun.homefinance.category.domain.Category;
 import com.igmun.homefinance.category.domain.CategoryMap;
 import com.igmun.homefinance.category.domain.CategoryRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Optional;
 import java.util.stream.StreamSupport;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 
 @Repository
-@RequiredArgsConstructor
 public class CategoryJdbcRepositoryAdapter implements CategoryRepository {
 
   private final CategoryJdbcRepository categoryJdbcRepository;
   private final CategoryJdbcMapper mapper;
   private final CategoryMap categoryMap;
+
+  public CategoryJdbcRepositoryAdapter(
+      CategoryJdbcRepository categoryJdbcRepository,
+      CategoryJdbcMapper mapper,
+      @Lazy CategoryMap categoryMap) {
+    this.categoryJdbcRepository = categoryJdbcRepository;
+    this.mapper = mapper;
+    this.categoryMap = categoryMap;
+  }
 
   @Override
   public Optional<Category> findById(Long id) {

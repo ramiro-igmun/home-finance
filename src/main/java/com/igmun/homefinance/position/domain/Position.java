@@ -1,7 +1,6 @@
 package com.igmun.homefinance.position.domain;
 
 import com.igmun.homefinance.category.domain.Category;
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -22,20 +21,21 @@ public class Position {
   private Category parentCategory = Category.fromTag("");
   private Type type;
   private String description = "";
-  private String account = "";
+  @Setter
+  private Long accountId;
 
-  public static Position createPosition(LocalDate date, BigDecimal amount, String description, String account) {
+  public static Position createPosition(LocalDate date, BigDecimal amount, String description, Long accountId) {
     Position position = new Position();
     position.date = date;
     position.amount = amount;
     position.description = description.trim();
     position.type = Type.fromAmount(amount);
-    position.account = account;
+    position.accountId = accountId;
     return position;
   }
 
   public Position(Long id, LocalDate date, BigDecimal amount, Category category,
-    Category parentCategory, Type type, String description, String account) {
+    Category parentCategory, Type type, String description, Long accountId) {
     this.id = id;
     this.date = date;
     this.amount = amount;
@@ -43,7 +43,7 @@ public class Position {
     this.parentCategory = parentCategory;
     this.type = type;
     this.description = description.trim();
-    this.account = account;
+    this.accountId = accountId;
   }
 
 
