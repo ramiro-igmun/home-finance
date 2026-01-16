@@ -1,15 +1,23 @@
-<h1 class="text-2xl">Positions</h1>
-<input type="checkbox" (change)="filterPositions($event)">
-<div class="h-screen">
-  <div class="h-3/4 overflow-auto">
-      <app-position-table [positions]="(positions$ | async) || []"
-                          [categories]="(categories$ | async) || []"
-                          (categorySelected)="onSelectCategory($event)"></app-position-table>
+<div class="flex justify-between items-center mb-4">
+  <h1 class="text-2xl">Positions</h1>
+  <div class="flex items-center gap-4">
+    <mat-checkbox (change)="filterPositions($event)">Show uncategorized only</mat-checkbox>
+    <button mat-button (click)="openImportModal()">
+      <mat-icon>upload</mat-icon>
+      Import
+    </button>
+  </div>
+</div>
+
+<div class="positions-container">
+  <div class="table-container">
+    <app-position-table [positions]="(positions$ | async) || []"
+                        [categories]="(categories$ | async) || []"
+                        (categorySelected)="onSelectCategory($event)"></app-position-table>
   </div>
   <mat-divider></mat-divider>
-  <div>
-    income: {{income$ | async | number: '1.2-2'}}
-    <br>
-    expenses: {{expenses$ | async | number: '1.2-2'}}
+  <div class="summary-row">
+    <span class="summary-item income">Income: {{income$ | async | number: '1.2-2'}}</span>
+    <span class="summary-item expense">Expenses: {{expenses$ | async | number: '1.2-2'}}</span>
   </div>
 </div>

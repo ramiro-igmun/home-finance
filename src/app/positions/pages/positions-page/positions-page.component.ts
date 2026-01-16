@@ -1,21 +1,19 @@
 import {Component, OnInit} from '@angular/core';
 import {
   BehaviorSubject,
-  filter,
+  combineLatest,
   map,
   Observable,
   of,
-  shareReplay,
-  startWith,
-  switchMap,
-  tap
+  shareReplay
 } from "rxjs";
 import {Position, PositionType} from "../../model/Position";
 import {PositionHttpService} from "../../services/position-http.service";
 import {MatDialog} from "@angular/material/dialog";
-import {Category} from "../../model/Category";
 import {CategoryHttpService} from "../../../category/service/category-http.service";
 import {PositionService} from "../../services/position.service";
+import {ImportModalComponent} from '../../components/import-modal/import-modal.component';
+import {MatCheckboxChange} from "@angular/material/checkbox";
 
 @Component({
   selector: 'app-positions-page',
@@ -31,7 +29,8 @@ export class PositionsPageComponent implements OnInit {
 
   constructor(private positionService: PositionService,
               private positionHttpService: PositionHttpService,
-              private categoryHttpService: CategoryHttpService) {
+              private categoryHttpService: CategoryHttpService,
+              private dialog: MatDialog) {
   }
 
   ngOnInit(): void {
@@ -43,30 +42,33 @@ export class PositionsPageComponent implements OnInit {
   }
 
   populatePositions() {
-    this.positions$ = this.filterOthers$.pipe(
-      switchMap(filterOthers => this.positionService.positions.pipe(
-        map(positions => filterOthers ? positions.filter(position => position.category === 'OTHER') : positions)
-      ))
+    this.positions$ = combineLatest([
+      this.positionService.positions,
+      this.filterOthers$
+    ]).pipe(
+      map(([positions, filterOthers]) =>
+        filterOthers ? positions.filter(position => position.category === 'OTHER') : positions
+      ),
+      shareReplay(1)
     );
     this.expenses$ = this.positions$.pipe(
       map(positions => positions
         .filter(position => position.type == PositionType.EXPENSE)
         .map(position => position.amount)
-        .reduce((val, acc) => val + acc)
+        .reduce((val, acc) => val + acc, 0)
       )
     );
     this.income$ = this.positions$.pipe(
       map(positions => positions
         .filter(position => position.type == PositionType.INCOME)
         .map(position => position.amount)
-        .reduce((val, acc) => val + acc)
+        .reduce((val, acc) => val + acc, 0)
       )
     );
   }
 
-  filterPositions(event: Event) {
-    const target = event.target as HTMLInputElement;
-    this.filterOthers$.next(target.checked);
+  filterPositions(event: MatCheckboxChange) {
+    this.filterOthers$.next(event.checked);
   }
 
   onSelectCategory({category, description}: {category:string , description: string}) {
@@ -76,5 +78,9 @@ export class PositionsPageComponent implements OnInit {
     })
   }
 
-  protected readonly HTMLInputElement = HTMLInputElement;
+  openImportModal(): void {
+    this.dialog.open(ImportModalComponent, {
+      width: '500px'
+    });
+  }
 }

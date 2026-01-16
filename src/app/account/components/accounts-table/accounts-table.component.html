@@ -1,0 +1,32 @@
+<table mat-table [dataSource]="accounts">
+  <ng-container matColumnDef="name">
+    <th mat-header-cell *matHeaderCellDef>Name</th>
+    <td mat-cell *matCellDef="let element">{{element.name}}</td>
+  </ng-container>
+  <ng-container matColumnDef="type">
+    <th mat-header-cell *matHeaderCellDef>Type</th>
+    <td mat-cell *matCellDef="let element">{{getTypeLabel(element.type)}}</td>
+  </ng-container>
+  <ng-container matColumnDef="color">
+    <th mat-header-cell *matHeaderCellDef>Color</th>
+    <td mat-cell *matCellDef="let element">
+      <mat-form-field (change)="onColorChange($event, element.id)">
+        <mat-label>Color</mat-label>
+        <input matInput type="color" [value]="element.color || '#808080'">
+      </mat-form-field>
+    </td>
+  </ng-container>
+  <ng-container matColumnDef="actions">
+    <th mat-header-cell *matHeaderCellDef>Actions</th>
+    <td mat-cell *matCellDef="let element">
+      <button mat-mini-fab (click)="onEditAccount(element)" color="primary" class="mr-1">
+        <mat-icon>edit</mat-icon>
+      </button>
+      <button mat-mini-fab (click)="onDeleteAccount(element.id)">
+        <mat-icon>delete</mat-icon>
+      </button>
+    </td>
+  </ng-container>
+  <tr mat-header-row *matHeaderRowDef="columns" class="bg-blue-50"></tr>
+  <tr mat-row *matRowDef="let row; columns: columns;"></tr>
+</table>

@@ -5,15 +5,19 @@ export interface PositionInt {
   readonly category?: string;
   readonly categoryGroup?: string;
   readonly type?: PositionType;
+  readonly accountId?: number;
+  readonly accountName?: string;
 }
 export class Position implements PositionInt {
 
-  readonly amount: number= 0;
+  readonly amount: number = 0;
   readonly category: string = '';
   readonly categoryGroup: string = '';
   readonly date: Date = new Date();
   readonly description: string = '';
   readonly type: PositionType = PositionType.INCOME;
+  readonly accountId: number | undefined;
+  readonly accountName: string = '';
   constructor(positionInt?: PositionInt) {
     this.amount = Number(positionInt?.amount);
     this.category = positionInt?.category || '';
@@ -21,6 +25,8 @@ export class Position implements PositionInt {
     this.date = new Date(positionInt?.date || '2023');
     this.description = positionInt?.description || '';
     this.type = PositionType[positionInt?.type || PositionType.INCOME];
+    this.accountId = positionInt?.accountId;
+    this.accountName = positionInt?.accountName || '';
   }
 }
 

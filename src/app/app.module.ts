@@ -41,6 +41,12 @@ import {MatMenuModule} from "@angular/material/menu";
 import { ExpensesSummaryComponent } from './dashboard/components/expenses-summary/expenses-summary.component';
 import { IncomeSummaryComponent } from './dashboard/components/income-summary/income-summary.component';
 import {MatExpansionModule} from "@angular/material/expansion";
+import { ImportModalComponent } from './positions/components/import-modal/import-modal.component';
+import {MatButtonToggleModule} from "@angular/material/button-toggle";
+import {MatFormFieldModule} from "@angular/material/form-field";
+import { AccountsPageComponent } from './account/pages/accounts-page/accounts-page.component';
+import { AccountsTableComponent } from './account/components/accounts-table/accounts-table.component';
+import { AccountModalComponent } from './account/components/account-modal/account-modal.component';
 
 @NgModule({
   declarations: [
@@ -65,6 +71,10 @@ import {MatExpansionModule} from "@angular/material/expansion";
     CategoryExclusionsComponent,
     ExpensesSummaryComponent,
     IncomeSummaryComponent,
+    ImportModalComponent,
+    AccountsPageComponent,
+    AccountsTableComponent,
+    AccountModalComponent,
   ],
   imports: [
     BrowserModule,
@@ -87,7 +97,9 @@ import {MatExpansionModule} from "@angular/material/expansion";
     CdkTableModule,
     MatCheckboxModule,
     MatMenuModule,
-    MatExpansionModule
+    MatExpansionModule,
+    MatButtonToggleModule,
+    MatFormFieldModule
   ],
   providers: [],
   bootstrap: [AppComponent]

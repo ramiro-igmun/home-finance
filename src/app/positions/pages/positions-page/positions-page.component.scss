@@ -1,0 +1,29 @@
+.positions-container {
+  height: calc(100vh - 180px);
+  display: flex;
+  flex-direction: column;
+}
+
+.table-container {
+  flex: 1;
+  overflow: auto;
+}
+
+.summary-row {
+  display: flex;
+  gap: 24px;
+  padding: 16px 0;
+}
+
+.summary-item {
+  font-size: 14px;
+  font-weight: 500;
+
+  &.income {
+    color: #2e7d32;
+  }
+
+  &.expense {
+    color: #c62828;
+  }
+}

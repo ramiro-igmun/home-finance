@@ -28,4 +28,14 @@ export class PositionService {
     return this.positions$;
   }
 
+  getAccounts(): string[] {
+    const accounts = new Set<string>();
+    this.positions$.subscribe(positions => {
+      positions.forEach(p => {
+        if (p.accountName) accounts.add(p.accountName);
+      });
+    });
+    return Array.from(accounts).sort();
+  }
+
 }

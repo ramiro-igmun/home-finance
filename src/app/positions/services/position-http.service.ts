@@ -4,6 +4,13 @@ import {map, Observable} from "rxjs";
 import {Position, PositionInt} from "../model/Position";
 import {Balance} from "../../shared/model/Balance";
 
+export interface ImportResponse {
+  account: string;
+  importedCount: number;
+  skippedCount: number;
+  message: string;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -23,5 +30,19 @@ export class PositionHttpService {
 
   public assignCategory(body: {tag: string, description: string}): Observable<void> {
     return this.httpClient.put<void>(`${this.url}/category`, body);
+  }
+
+  public importAccountMovements(file: File, account: string): Observable<ImportResponse> {
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('account', account);
+    return this.httpClient.post<ImportResponse>(`${this.url}/import/account`, formData);
+  }
+
+  public importCardMovements(file: File, account: string): Observable<ImportResponse> {
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('account', account);
+    return this.httpClient.post<ImportResponse>(`${this.url}/import/card`, formData);
   }
 }

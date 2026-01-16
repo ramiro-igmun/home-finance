@@ -1,0 +1,73 @@
+<h2 mat-dialog-title>Import Movements</h2>
+
+<mat-dialog-content class="dialog-content">
+  <div class="import-type-section">
+    <label class="section-label">Import Type</label>
+    <mat-button-toggle-group [(ngModel)]="importType" class="toggle-group">
+      <mat-button-toggle value="account">Account</mat-button-toggle>
+      <mat-button-toggle value="card">Card</mat-button-toggle>
+    </mat-button-toggle-group>
+  </div>
+
+  <div class="account-section">
+    <label class="section-label">Account</label>
+    <div class="account-toggle">
+      <mat-checkbox [(ngModel)]="useNewAccount">Create new account</mat-checkbox>
+    </div>
+
+    <mat-form-field appearance="outline" class="full-width" *ngIf="!useNewAccount">
+      <mat-label>Select Account</mat-label>
+      <mat-select [(ngModel)]="selectedAccount" [disabled]="loadingAccounts">
+        <mat-option *ngFor="let account of accounts" [value]="account.name">
+          {{account.name}}
+        </mat-option>
+      </mat-select>
+      <mat-hint *ngIf="loadingAccounts">Loading accounts...</mat-hint>
+      <mat-hint *ngIf="!loadingAccounts && accounts.length === 0">No accounts found. Create one first.</mat-hint>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width" *ngIf="useNewAccount">
+      <mat-label>New Account Name</mat-label>
+      <input matInput [(ngModel)]="newAccountName" placeholder="Enter account name">
+    </mat-form-field>
+  </div>
+
+  <div class="file-section">
+    <label class="section-label">Excel File</label>
+    <div class="file-input-wrapper">
+      <input type="file"
+             id="fileInput"
+             (change)="onFileSelected($event)"
+             accept=".xls,.xlsx"
+             class="file-input-hidden">
+      <label for="fileInput" class="file-input-button">
+        <mat-icon>upload_file</mat-icon>
+        <span>{{selectedFile ? selectedFile.name : 'Choose file...'}}</span>
+      </label>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="status-message loading">
+    <mat-icon>hourglass_empty</mat-icon>
+    <span>Importing...</span>
+  </div>
+
+  <div *ngIf="result" class="status-message success">
+    <mat-icon>check_circle</mat-icon>
+    <span>{{result.importedCount}} movements imported, {{result.skippedCount}} skipped</span>
+  </div>
+
+  <div *ngIf="error" class="status-message error">
+    <mat-icon>error</mat-icon>
+    <span>Error importing file</span>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Cancel</button>
+  <button mat-raised-button color="primary"
+          (click)="onImport()"
+          [disabled]="!canImport()">
+    Import
+  </button>
+</mat-dialog-actions>
