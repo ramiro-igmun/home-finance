@@ -1,23 +1,18 @@
-<div class="flex justify-between items-center mb-4">
-  <h1 class="text-2xl">Positions</h1>
-  <div class="flex items-center gap-4">
+<div class="page-header">
+  <h1>Positions</h1>
+  <div class="header-actions">
     <mat-checkbox (change)="filterPositions($event)">Show uncategorized only</mat-checkbox>
-    <button mat-button (click)="openImportModal()">
+    <button mat-raised-button color="primary" (click)="openImportModal()">
       <mat-icon>upload</mat-icon>
       Import
     </button>
   </div>
 </div>
 
-<div class="positions-container">
+<div class="page-card">
   <div class="table-container">
     <app-position-table [positions]="(positions$ | async) || []"
                         [categories]="(categories$ | async) || []"
                         (categorySelected)="onSelectCategory($event)"></app-position-table>
-  </div>
-  <mat-divider></mat-divider>
-  <div class="summary-row">
-    <span class="summary-item income">Income: {{income$ | async | number: '1.2-2'}}</span>
-    <span class="summary-item expense">Expenses: {{expenses$ | async | number: '1.2-2'}}</span>
   </div>
 </div>

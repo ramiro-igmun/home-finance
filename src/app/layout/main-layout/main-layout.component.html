@@ -1,31 +1,60 @@
-<mat-toolbar>
-  <span class="text-3xl">Home Finance</span>
-  <app-select-period></app-select-period>
-  <button class="ml-auto" mat-button [matMenuTriggerFor]="menu">Exclusions</button>
-</mat-toolbar>
-<mat-menu #menu="matMenu">
-  <app-category-exclusions (click)="$event.stopPropagation()"></app-category-exclusions>
-</mat-menu>
-<mat-sidenav-container class="example-container h-screen">
-  <mat-sidenav mode="side" opened>
-    <mat-nav-list>
-      <mat-list-item>
-        <a routerLink="positions">Positions</a>
-      </mat-list-item>
-      <mat-list-item>
-        <a routerLink="categories">Categories</a>
-      </mat-list-item>
-      <mat-list-item>
-        <a routerLink="accounts">Accounts</a>
-      </mat-list-item>
-      <mat-list-item>
-        <a routerLink="dashboard">Dashboard</a>
-      </mat-list-item>
-    </mat-nav-list>
-  </mat-sidenav>
-  <mat-sidenav-content>
-    <router-outlet></router-outlet>
-  </mat-sidenav-content>
-</mat-sidenav-container>
+<div class="app-container">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <mat-icon class="logo-icon">account_balance_wallet</mat-icon>
+      <span class="logo-text">Home Finance</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a routerLink="dashboard" routerLinkActive="active" class="nav-item">
+        <mat-icon>dashboard</mat-icon>
+        <span>Dashboard</span>
+      </a>
+      <a routerLink="positions" routerLinkActive="active" class="nav-item">
+        <mat-icon>receipt_long</mat-icon>
+        <span>Positions</span>
+      </a>
+      <a routerLink="accounts" routerLinkActive="active" class="nav-item">
+        <mat-icon>account_balance</mat-icon>
+        <span>Accounts</span>
+      </a>
+      <a routerLink="categories" routerLinkActive="active" class="nav-item">
+        <mat-icon>category</mat-icon>
+        <span>Categories</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <span class="version-text">v1.0.0</span>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-wrapper">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <app-select-period></app-select-period>
+      </div>
+      <div class="top-bar-right">
+        <button mat-button [matMenuTriggerFor]="menu" class="exclusions-btn">
+          <mat-icon>filter_list</mat-icon>
+          <span>Filters</span>
+        </button>
+        <mat-menu #menu="matMenu" class="exclusions-menu">
+          <div (click)="$event.stopPropagation()" class="exclusions-content">
+            <app-category-exclusions></app-category-exclusions>
+          </div>
+        </mat-menu>
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <main class="main-content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>
 
 

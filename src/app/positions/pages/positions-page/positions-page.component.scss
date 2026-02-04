@@ -1,29 +1,32 @@
-.positions-container {
-  height: calc(100vh - 180px);
+.page-header {
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+
+  h1 {
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin: 0;
+  }
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.page-card {
+  background: var(--surface-color);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--border-color);
+  overflow: hidden;
 }
 
 .table-container {
-  flex: 1;
+  max-height: calc(100vh - 220px);
   overflow: auto;
-}
-
-.summary-row {
-  display: flex;
-  gap: 24px;
-  padding: 16px 0;
-}
-
-.summary-item {
-  font-size: 14px;
-  font-weight: 500;
-
-  &.income {
-    color: #2e7d32;
-  }
-
-  &.expense {
-    color: #c62828;
-  }
 }

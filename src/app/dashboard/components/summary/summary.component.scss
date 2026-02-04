@@ -1,0 +1,85 @@
+.summary-table-container {
+  overflow-x: auto;
+  margin: 8px 0;
+}
+
+.summary-table {
+  width: 100%;
+  min-width: 1200px;
+
+  th.mat-mdc-header-cell {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    padding: 12px 8px;
+    text-align: right;
+    white-space: nowrap;
+
+    &:first-child {
+      text-align: left;
+      padding-left: 16px;
+    }
+  }
+
+  td.mat-mdc-cell {
+    padding: 10px 8px;
+    font-size: 13px;
+    color: var(--text-primary);
+
+    &:first-child {
+      padding-left: 16px;
+    }
+  }
+
+  .category-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    .color-indicator {
+      width: 4px;
+      height: 24px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .category-name {
+      white-space: nowrap;
+    }
+  }
+
+  .amount-cell {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-size: 12px;
+
+    &.highlight {
+      font-weight: 600;
+      color: var(--primary-color);
+    }
+  }
+
+  tr.mat-mdc-row {
+    &:hover {
+      background-color: rgba(0, 137, 123, 0.04);
+    }
+
+    &.group-row {
+      background-color: rgba(0, 137, 123, 0.08);
+
+      td {
+        font-weight: 600;
+      }
+
+      .category-name {
+        font-weight: 700;
+      }
+
+      .color-indicator {
+        width: 6px;
+      }
+    }
+  }
+}

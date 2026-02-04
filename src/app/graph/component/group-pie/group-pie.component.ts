@@ -32,6 +32,8 @@ export class GroupPieComponent {
           type: 'doughnut',
           data,
           options: {
+            maintainAspectRatio: true,
+            aspectRatio: 1,
             animation: {
               onComplete: () => this.renderComplete.emit()
             },
