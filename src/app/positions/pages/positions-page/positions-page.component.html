@@ -1,5 +1,45 @@
 <div class="page-header">
-  <h1>Positions</h1>
+  <div class="header-left">
+    <h1>Positions</h1>
+    <div class="filters-container">
+      <div class="filter-section">
+        <label class="filter-label">Category</label>
+        <div class="filter-input-wrapper">
+          <app-select-autocomplete #categoryFilter
+            [options]="(categories$ | async) || []"
+            [placeholder]="'Filter by category'"
+            (optionSelected)="onCategoryFilterSelected($event)">
+          </app-select-autocomplete>
+          <button
+            *ngIf="selectedCategoryFilter"
+            mat-icon-button
+            (click)="clearCategoryFilter()"
+            matTooltip="Clear filter">
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
+      </div>
+      <div class="filter-section">
+        <label class="filter-label">Description</label>
+        <div class="filter-input-wrapper">
+          <mat-form-field class="description-filter-field" appearance="outline">
+            <input matInput
+                   type="text"
+                   [value]="descriptionFilterValue"
+                   (input)="onDescriptionFilterChange($any($event.target).value)"
+                   placeholder="Search description...">
+          </mat-form-field>
+          <button
+            *ngIf="descriptionFilterValue"
+            mat-icon-button
+            (click)="clearDescriptionFilter()"
+            matTooltip="Clear filter">
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
   <div class="header-actions">
     <mat-checkbox (change)="filterPositions($event)">Show uncategorized only</mat-checkbox>
     <button mat-raised-button color="primary" (click)="openImportModal()">
@@ -11,8 +51,12 @@
 
 <div class="page-card">
   <div class="table-container">
-    <app-position-table [positions]="(positions$ | async) || []"
+    <app-position-table #positionTable
+                        [positions]="(positions$ | async) || []"
                         [categories]="(categories$ | async) || []"
-                        (categorySelected)="onSelectCategory($event)"></app-position-table>
+                        (categorySelected)="onSelectCategory($event)"
+                        (categoryUpdated)="onCategoryUpdated($event)"
+                        (descriptionUpdated)="onDescriptionUpdated($event)"
+                        (positionDeleted)="onPositionDeleted($event)"></app-position-table>
   </div>
 </div>

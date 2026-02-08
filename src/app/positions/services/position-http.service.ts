@@ -32,6 +32,14 @@ export class PositionHttpService {
     return this.httpClient.put<void>(`${this.url}/category`, body);
   }
 
+  public updateDescription(body: {id: number, newDescription: string}): Observable<void> {
+    return this.httpClient.put<void>(`${this.url}/description`, body);
+  }
+
+  public deletePosition(id: number): Observable<void> {
+    return this.httpClient.delete<void>(`${this.url}/${id}`);
+  }
+
   public importAccountMovements(file: File, account: string): Observable<ImportResponse> {
     const formData = new FormData();
     formData.append('file', file);

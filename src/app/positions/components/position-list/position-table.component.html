@@ -1,31 +1,61 @@
-<table mat-table [dataSource]="positions">
-  <ng-container matColumnDef="date">
-    <th mat-header-cell *matHeaderCellDef>Date</th>
-    <td mat-cell *matCellDef="let element">{{element.date | date}}</td>
-  </ng-container>
-  <ng-container matColumnDef="amount">
-    <th mat-header-cell *matHeaderCellDef>Amount</th>
-    <td mat-cell *matCellDef="let element">{{element.amount}}</td>
-  </ng-container>
-  <ng-container matColumnDef="description">
-    <th mat-header-cell *matHeaderCellDef>Description</th>
-    <td mat-cell *matCellDef="let element">{{element.description}}</td>
-  </ng-container>
-  <ng-container matColumnDef="group">
-    <th mat-header-cell *matHeaderCellDef>Group</th>
-    <td mat-cell *matCellDef="let element">{{element.categoryGroup}}</td>
-  </ng-container>
-  <ng-container matColumnDef="category">
-    <th mat-header-cell *matHeaderCellDef>Category</th>
-    <td mat-cell *matCellDef="let element">
-      <app-select-autocomplete [options]="categories" [initialValue]="element.category"
-                             (optionSelected)="onCategorySelected($event, element.description)"></app-select-autocomplete>
-    </td>
-  </ng-container>
-  <ng-container matColumnDef="type">
-    <th mat-header-cell *matHeaderCellDef>Type</th>
-    <td mat-cell *matCellDef="let element">{{element.type}}</td>
-  </ng-container>
-  <tr mat-header-row *matHeaderRowDef="columns" class="bg-blue-50"></tr>
-  <tr mat-row *matRowDef="let row; columns: columns;"></tr>
-</table>
+<cdk-virtual-scroll-viewport
+  tvsItemSize="48"
+  class="position-viewport">
+  <table mat-table [dataSource]="dataSource" class="position-table">
+    <ng-container matColumnDef="date">
+      <th mat-header-cell *matHeaderCellDef>Date</th>
+      <td mat-cell *matCellDef="let element">{{element.date | date}}</td>
+    </ng-container>
+    <ng-container matColumnDef="amount">
+      <th mat-header-cell *matHeaderCellDef>Amount</th>
+      <td mat-cell *matCellDef="let element">{{element.amount}}</td>
+    </ng-container>
+    <ng-container matColumnDef="description">
+      <th mat-header-cell *matHeaderCellDef>Description</th>
+      <td mat-cell *matCellDef="let element" (dblclick)="startEditingDescription(element.id)">
+        <ng-container *ngIf="editingDescriptionId === element.id; else displayDescription">
+          <input matInput
+                 type="text"
+                 class="description-input"
+                 [value]="element.description"
+                 (blur)="updateDescription(element.id, $any($event.target).value)"
+                 (keydown)="onDescriptionKeydown($event, element.id, $any($event.target).value)"
+                 #descriptionInput
+                 autofocus>
+        </ng-container>
+        <ng-template #displayDescription>
+          {{element.description}}
+        </ng-template>
+      </td>
+    </ng-container>
+    <ng-container matColumnDef="group">
+      <th mat-header-cell *matHeaderCellDef>Group</th>
+      <td mat-cell *matCellDef="let element">{{element.categoryGroup}}</td>
+    </ng-container>
+    <ng-container matColumnDef="category">
+      <th mat-header-cell *matHeaderCellDef>Category</th>
+      <td mat-cell *matCellDef="let element">
+        <app-select-autocomplete [options]="categories" [initialValue]="element.category"
+                               (optionSelected)="onCategorySelected($event, element.description)"></app-select-autocomplete>
+      </td>
+    </ng-container>
+    <ng-container matColumnDef="type">
+      <th mat-header-cell *matHeaderCellDef>Type</th>
+      <td mat-cell *matCellDef="let element">{{element.type}}</td>
+    </ng-container>
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef></th>
+      <td mat-cell *matCellDef="let element">
+        <button mat-icon-button
+                color="warn"
+                (click)="onDelete(element.id)"
+                matTooltip="Delete position">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="columns; sticky: true" class="bg-blue-50"></tr>
+    <tr mat-row *matRowDef="let row; columns: columns;"></tr>
+  </table>
+</cdk-virtual-scroll-viewport>

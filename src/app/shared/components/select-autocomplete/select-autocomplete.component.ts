@@ -1,30 +1,41 @@
-import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
-import {FormControl} from "@angular/forms";
-import {map, Observable, of, startWith} from "rxjs";
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { FormControl } from '@angular/forms';
+import { Observable, of } from 'rxjs';
+import { map, startWith } from 'rxjs/operators';
 
 @Component({
   selector: 'app-select-autocomplete',
   templateUrl: './select-autocomplete.component.html',
   styleUrls: ['./select-autocomplete.component.scss']
 })
-export class SelectAutocompleteComponent implements OnInit{
+export class SelectAutocompleteComponent implements OnInit {
   @Input() options: string[] = [];
-  @Input() set initialValue(initial: string) {
-    this.value.setValue(initial);
+  @Input() placeholder: string = 'Select category';
+  @Input() set initialValue(value: string) {
+    this.valueControl.setValue(value || '');
   }
-  @Output() optionSelected = new EventEmitter<string>;
+  @Output() optionSelected = new EventEmitter<string>();
 
-  value = new FormControl('');
+  valueControl = new FormControl('');
   filteredOptions: Observable<string[]> = of([]);
 
   ngOnInit(): void {
-    this.filteredOptions = this.value.valueChanges.pipe(
+    this.filteredOptions = this.valueControl.valueChanges.pipe(
       startWith(''),
-      map(value => this.options.filter(option => !value || option.toLowerCase().includes(value)))
+      map(value => this.filterOptions(value || ''))
     );
   }
 
-  onOptionSelected($event: string) {
-    this.optionSelected.emit($event);
+  private filterOptions(value: string): string[] {
+    const filterValue = value.toLowerCase();
+    return this.options.filter(option => option.toLowerCase().includes(filterValue));
+  }
+
+  onOptionSelected(value: string): void {
+    this.optionSelected.emit(value);
+  }
+
+  clear(): void {
+    this.valueControl.setValue('');
   }
 }

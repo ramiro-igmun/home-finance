@@ -30,6 +30,8 @@ import { PositionListComponent } from './dashboard/components/position-list/posi
 import { SelectPeriodComponent } from './shared/components/select-period/select-period.component';
 import {MatSelectModule} from "@angular/material/select";
 import {CdkTableModule} from "@angular/cdk/table";
+import {ScrollingModule} from "@angular/cdk/scrolling";
+import {TableVirtualScrollModule} from "ng-table-virtual-scroll";
 import { CategoryExpenseGraphComponent } from './graph/component/category-expense-graph/category-expense-graph.component';
 import { SubCategoriesPageComponent } from './category/pages/sub-categories-page/sub-categories-page.component';
 import { ReplaceSpacePipe } from './shared/pipes/add-underscore.pipe';
@@ -95,6 +97,8 @@ import { AccountModalComponent } from './account/components/account-modal/accoun
     MatCardModule,
     MatSelectModule,
     CdkTableModule,
+    ScrollingModule,
+    TableVirtualScrollModule,
     MatCheckboxModule,
     MatMenuModule,
     MatExpansionModule,

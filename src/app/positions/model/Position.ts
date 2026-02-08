@@ -1,4 +1,5 @@
 export interface PositionInt {
+  readonly id?: number;
   readonly date?: Date;
   readonly amount?: number;
   readonly description?: string;
@@ -10,6 +11,7 @@ export interface PositionInt {
 }
 export class Position implements PositionInt {
 
+  readonly id: number | undefined;
   readonly amount: number = 0;
   readonly category: string = '';
   readonly categoryGroup: string = '';
@@ -19,6 +21,7 @@ export class Position implements PositionInt {
   readonly accountId: number | undefined;
   readonly accountName: string = '';
   constructor(positionInt?: PositionInt) {
+    this.id = positionInt?.id;
     this.amount = Number(positionInt?.amount);
     this.category = positionInt?.category || '';
     this.categoryGroup = positionInt?.categoryGroup || '';

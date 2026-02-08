@@ -89,6 +89,9 @@ export class FilterService {
     const period = this.periodList.filter(period =>
       period.name === `${year} ${name}`
     )[0];
+    if (!period) {
+      return {beginDate: new Date(), endDate: new Date()};
+    }
     return {beginDate: new Date(period.start), endDate: new Date(period.end)}
   }
 

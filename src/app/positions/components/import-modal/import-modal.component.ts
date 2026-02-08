@@ -3,7 +3,7 @@ import { MatDialogRef } from '@angular/material/dialog';
 import { PositionHttpService, ImportResponse } from '../../services/position-http.service';
 import { PositionService } from '../../services/position.service';
 import { AccountHttpService } from '../../../account/service/account-http.service';
-import { Account } from '../../../account/model/Account';
+import { Account, AccountType } from '../../../account/model/Account';
 
 @Component({
   selector: 'app-import-modal',
@@ -37,7 +37,7 @@ export class ImportModalComponent implements OnInit {
     this.loadingAccounts = true;
     this.accountHttpService.getAccounts().subscribe({
       next: (accounts) => {
-        this.accounts = accounts;
+        this.accounts = accounts.filter(a => a.type !== AccountType.CREDIT_CARD);
         this.loadingAccounts = false;
       },
       error: () => {

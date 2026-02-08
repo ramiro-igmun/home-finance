@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, ViewChild} from '@angular/core';
 import {
   BehaviorSubject,
   combineLatest,
@@ -14,6 +14,8 @@ import {CategoryHttpService} from "../../../category/service/category-http.servi
 import {PositionService} from "../../services/position.service";
 import {ImportModalComponent} from '../../components/import-modal/import-modal.component';
 import {MatCheckboxChange} from "@angular/material/checkbox";
+import {PositionTableComponent} from "../../components/position-list/position-table.component";
+import {SelectAutocompleteComponent} from "../../../shared/components/select-autocomplete/select-autocomplete.component";
 
 @Component({
   selector: 'app-positions-page',
@@ -26,6 +28,14 @@ export class PositionsPageComponent implements OnInit {
   expenses$: Observable<number> = of(1);
   income$: Observable<number> = of(1);
   filterOthers$: BehaviorSubject<boolean> = new BehaviorSubject(false);
+  categoryFilter$: BehaviorSubject<string | null> = new BehaviorSubject<string | null>(null);
+  descriptionFilter$: BehaviorSubject<string> = new BehaviorSubject<string>('');
+  selectedCategoryFilter: string | null = null;
+  descriptionFilterValue: string = '';
+  displayedPositions: Position[] = [];
+
+  @ViewChild('positionTable') positionTable!: PositionTableComponent;
+  @ViewChild('categoryFilter') categoryFilter!: SelectAutocompleteComponent;
 
   constructor(private positionService: PositionService,
               private positionHttpService: PositionHttpService,
@@ -44,26 +54,42 @@ export class PositionsPageComponent implements OnInit {
   populatePositions() {
     this.positions$ = combineLatest([
       this.positionService.positions,
-      this.filterOthers$
+      this.filterOthers$,
+      this.categoryFilter$,
+      this.descriptionFilter$
     ]).pipe(
-      map(([positions, filterOthers]) =>
-        filterOthers ? positions.filter(position => position.category === 'OTHER') : positions
-      ),
+      map(([positions, filterOthers, categoryFilter, descriptionFilter]) => {
+        let filtered = positions;
+        if (filterOthers) {
+          filtered = filtered.filter(position => position.category === 'OTHER');
+        }
+        if (categoryFilter) {
+          filtered = filtered.filter(position => position.category === categoryFilter);
+        }
+        if (descriptionFilter && descriptionFilter.trim()) {
+          const filterLower = descriptionFilter.toLowerCase();
+          filtered = filtered.filter(position => 
+            position.description.toLowerCase().includes(filterLower)
+          );
+        }
+        this.displayedPositions = filtered;
+        return filtered;
+      }),
       shareReplay(1)
     );
-    this.expenses$ = this.positions$.pipe(
-      map(positions => positions
-        .filter(position => position.type == PositionType.EXPENSE)
-        .map(position => position.amount)
-        .reduce((val, acc) => val + acc, 0)
-      )
+    this.expenses$ = this.positionService.positions.pipe(
+      map(positions => {
+        const expenses = positions.filter(position => position.type == PositionType.EXPENSE);
+        return expenses.reduce((sum, p) => sum + p.amount, 0);
+      }),
+      shareReplay(1)
     );
-    this.income$ = this.positions$.pipe(
-      map(positions => positions
-        .filter(position => position.type == PositionType.INCOME)
-        .map(position => position.amount)
-        .reduce((val, acc) => val + acc, 0)
-      )
+    this.income$ = this.positionService.positions.pipe(
+      map(positions => {
+        const income = positions.filter(position => position.type == PositionType.INCOME);
+        return income.reduce((sum, p) => sum + p.amount, 0);
+      }),
+      shareReplay(1)
     );
   }
 
@@ -71,11 +97,70 @@ export class PositionsPageComponent implements OnInit {
     this.filterOthers$.next(event.checked);
   }
 
-  onSelectCategory({category, description}: {category:string , description: string}) {
-    this.positionHttpService.assignCategory({tag: category, description}).subscribe(_ => {
-      this.positionService.loadPositions();
-      this.populatePositions();
-    })
+  onCategoryFilterSelected(category: string) {
+    this.selectedCategoryFilter = category;
+    this.categoryFilter$.next(category);
+  }
+
+  clearCategoryFilter() {
+    this.selectedCategoryFilter = null;
+    this.categoryFilter$.next(null);
+    this.categoryFilter.clear();
+  }
+
+  onDescriptionFilterChange(value: string) {
+    this.descriptionFilterValue = value;
+    this.descriptionFilter$.next(value);
+  }
+
+  clearDescriptionFilter() {
+    this.descriptionFilterValue = '';
+    this.descriptionFilter$.next('');
+  }
+
+  onSelectCategory({category, description}: {category: string, description: string}) {
+    this.positionTable.updateCategory(description, category);
+
+    this.positionHttpService.assignCategory({tag: category, description}).subscribe({
+      next: () => {
+        this.positionService.loadPositions();
+      },
+      error: () => {
+        this.positionService.loadPositions();
+        this.populatePositions();
+      }
+    });
+  }
+
+  onCategoryUpdated({description, category}: { description: string, category: string }): void {
+    if (this.filterOthers$.value && category !== 'OTHER') {
+      this.positionTable.removePositionsByDescription(description);
+    }
+  }
+
+  onDescriptionUpdated({id, newDescription}: { id: number, newDescription: string }): void {
+    this.positionHttpService.updateDescription({id, newDescription}).subscribe({
+      next: () => {
+        this.positionService.loadPositions();
+      },
+      error: () => {
+        this.positionService.loadPositions();
+        this.populatePositions();
+      }
+    });
+  }
+
+  onPositionDeleted(id: number): void {
+    this.positionTable.removePositionById(id);
+    this.positionHttpService.deletePosition(id).subscribe({
+      next: () => {
+        this.positionService.loadPositions();
+      },
+      error: () => {
+        this.positionService.loadPositions();
+        this.populatePositions();
+      }
+    });
   }
 
   openImportModal(): void {
