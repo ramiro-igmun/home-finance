@@ -1,0 +1,6 @@
+# Root-level ignores (each app keeps its own .gitignore)
+.idea/
+*.iml
+.vscode/*
+!front/.vscode/
+Capture.JPG
