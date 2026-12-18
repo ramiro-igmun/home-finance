@@ -14,7 +14,7 @@ class CategoryJdbcRepositoryTest {
 
   @Test
   void test_get_parent() {
-    CategoryJdbc category = repository.findParentCategory("SUBCATEGORY").orElseThrow();
-    assertThat(category).isNotNull();
+    CategoryJdbc category = repository.findParentCategory("SUPERMERCADO").orElseThrow();
+    assertThat(category.getTag()).isEqualTo("HOGAR");
   }
 }

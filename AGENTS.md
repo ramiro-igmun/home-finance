@@ -23,21 +23,28 @@ There is no Maven wrapper: use `mvn`. Prefer the `make` targets.
 | Goal | Command |
 |---|---|
 | Verify everything compiles (run after every change) | `make check` |
-| Backend only: compile / tests | `make check-back` / `cd back && mvn -q test` |
+| Backend tests | `cd back && mvn -q test` |
 | Single backend test | `cd back && mvn -q test -Dtest=ClassName#method` |
 | Frontend only: compile | `make check-front` (dev build) |
-| Run both apps | `make start` (or `start-back` / `start-front`) |
+| Run both apps on sample data (**use this to try changes**) | `make start-dev` |
+| Run both apps on the owner's real data | `make start` |
 
-Known state of the checks (as of 2026-12):
+### Databases
 
-- `mvn test`: 5 tests, `CategoryJdbcRepositoryTest.test_get_parent` fails (expects a
-  `SUBCATEGORY` row that doesn't exist). Tests are `@SpringBootTest` and hit the **real** H2
-  database at `~/.home_finance/data`.
+- **Real data**: H2 file at `~/.home_finance/data` (default profile, `make start`). The
+  owner's actual bank movements. Don't use it to try things out.
+- **Dev profile** (`make start-dev` / `start-back-dev`): in-memory H2, rebuilt on every start
+  from the migrations plus `db/devdata/R__dev_sample_data.sql` (categories, two accounts, 12
+  months of movements relative to today). Extend that file when a feature needs more data.
+- **Tests**: in-memory H2 with the same sample data, via
+  `back/src/test/resources/config/application.properties`. Tests never touch the real DB.
+
+### Known state (2026-12)
+
 - `npm run build` (production) fails on the bundle size budget; use the dev build
   (`make check-front`) to verify compilation.
-- The frontend has no unit tests.
-- Flyway migrations **fail on an empty database** (V3 reads `POSITION.ACCOUNT`, a column that
-  only existed in the owner's legacy DB). The app only starts against the existing DB.
+- The frontend has no unit tests and `make test` runs Karma (needs Chrome, watches): don't use
+  it; run backend tests directly.
 
 ## Domain
 
@@ -82,8 +89,10 @@ description, then publishes `CategoryAssignedEvent` so future imports reuse it.
 - Money is `BigDecimal`, dates are `LocalDate`. Constructor injection via
   `@RequiredArgsConstructor`. Not found → `NoSuchElementException`.
 - Schema changes: add a new `back/src/main/resources/db/migration/V<n>__<desc>.sql`. Never edit
-  an applied migration (the owner's DB would fail checksum validation). `schema.sql` and
-  `data.sql` are legacy and not executed (`spring.sql.init.mode=never`).
+  an applied migration (the owner's DB would fail checksum validation). Every migration must
+  work both on an empty DB (dev/tests) and on the owner's existing DB; check it with
+  `cd back && mvn -q test` plus `make start-back-dev`. `schema.sql` and `data.sql` are legacy
+  and not executed (`spring.sql.init.mode=never`).
 - Style: 2-space indent, 100-char lines, Lombok.
 
 ## Frontend conventions
@@ -102,6 +111,6 @@ description, then publishes `CategoryAssignedEvent` so future imports reuse it.
 
 - Keep changes scoped; a feature that touches the API changes back and front in the same
   commit.
-- Run `make check` before declaring a change done; report test results honestly, including
-  the known failure above.
+- Run `make check` and `cd back && mvn -q test` before declaring a change done; report results
+  honestly.
 - Don't push, and don't delete or reset `~/.home_finance/`, without asking.

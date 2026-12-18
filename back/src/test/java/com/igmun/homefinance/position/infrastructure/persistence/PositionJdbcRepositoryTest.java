@@ -1,37 +1,40 @@
 package com.igmun.homefinance.position.infrastructure.persistence;
 
-import com.igmun.homefinance.categoryindex.domain.CategoryIndexRepository;
 import java.time.LocalDate;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.transaction.annotation.Transactional;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 @SpringBootTest
 class PositionJdbcRepositoryTest {
+  private static final long SUPERMERCADO_ID = 12L;
+
   @Autowired
   private PositionJdbcRepository positionJdbcRepository;
-  @Autowired
-  private CategoryIndexRepository categoryIndexRepository;
 
   @Test
   void testGetOldest() {
     PositionJdbc oldestPosition = positionJdbcRepository.getOldestPosition();
     assertThat(oldestPosition).isNotNull();
+    assertThat(oldestPosition.getDate()).isBefore(LocalDate.now().minusMonths(6));
   }
 
   @Test
   void testExclusions() {
-    List<PositionJdbc> sinComida =
-      positionJdbcRepository.findByDateBetweenExcluding(LocalDate.of(2023, 1, 1),
-        LocalDate.of(2023, 1, 31), List.of("COMIDA"));
-  }
+    LocalDate end = LocalDate.now();
+    LocalDate begin = end.minusMonths(3);
 
-  @Test
-  void delete() {
-    categoryIndexRepository.deleteByCategoryId(9L);
+    List<PositionJdbc> all =
+      positionJdbcRepository.findByDateBetweenExcluding(begin, end, List.of("NONE"));
+    List<PositionJdbc> withoutSupermarket =
+      positionJdbcRepository.findByDateBetweenExcluding(begin, end, List.of("SUPERMERCADO"));
+
+    assertThat(all).anyMatch(p -> p.getCategoryId() == SUPERMERCADO_ID);
+    assertThat(withoutSupermarket)
+      .isNotEmpty()
+      .noneMatch(p -> p.getCategoryId() == SUPERMERCADO_ID);
   }
 }

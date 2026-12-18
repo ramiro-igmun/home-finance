@@ -1,4 +1,4 @@
-.PHONY: start start-back start-front build install test check check-back check-front clean stop help
+.PHONY: start start-dev start-back start-back-dev start-front build install test check check-back check-front clean stop help
 
 BACK_DIR = back
 FRONT_DIR = front
@@ -6,7 +6,9 @@ FRONT_DIR = front
 help:
 	@echo "Available commands:"
 	@echo "  make start       - Start both backend and frontend (parallel)"
+	@echo "  make start-dev   - Start both, backend on in-memory sample data (dev profile)"
 	@echo "  make start-back  - Start backend only"
+	@echo "  make start-back-dev - Start backend only, dev profile"
 	@echo "  make start-front - Start frontend only"
 	@echo "  make build       - Build both projects"
 	@echo "  make install     - Install dependencies for both"
@@ -20,6 +22,16 @@ start:
 		(cd $(BACK_DIR) && mvn spring-boot:run) & \
 		(cd $(FRONT_DIR) && npm start) & \
 		wait
+
+start-dev:
+	@echo "Starting backend (dev profile) and frontend..."
+	@trap 'kill %1 %2 2>/dev/null' EXIT; \
+		(cd $(BACK_DIR) && mvn spring-boot:run -Dspring-boot.run.profiles=dev) & \
+		(cd $(FRONT_DIR) && npm start) & \
+		wait
+
+start-back-dev:
+	cd $(BACK_DIR) && mvn spring-boot:run -Dspring-boot.run.profiles=dev
 
 start-back:
 	cd $(BACK_DIR) && mvn spring-boot:run

@@ -12,7 +12,9 @@
       "Bash(npm run build:*)",
       "Bash(git status:*)",
       "Bash(git diff:*)",
-      "Bash(git log:*)"
+      "Bash(git log:*)",
+      "Bash(make start-dev:*)",
+      "Bash(make start-back-dev:*)"
     ]
   }
 }
