@@ -1,0 +1,31 @@
+<div class="position-list-container">
+  <table cdk-table [dataSource]="positions$" class="positions-table">
+    <ng-container cdkColumnDef="date">
+      <th cdk-header-cell *cdkHeaderCellDef>Date</th>
+      <td cdk-cell *cdkCellDef="let element">{{element.date | date:'MMM d'}}</td>
+      <td cdk-footer-cell *cdkFooterCellDef class="footer-label">Total</td>
+    </ng-container>
+    <ng-container cdkColumnDef="description">
+      <th cdk-header-cell *cdkHeaderCellDef>Description</th>
+      <td cdk-cell *cdkCellDef="let element" class="description-cell">{{element.description}}</td>
+      <td cdk-footer-cell *cdkFooterCellDef></td>
+    </ng-container>
+    <ng-container cdkColumnDef="amount">
+      <th cdk-header-cell *cdkHeaderCellDef class="amount-header">Amount</th>
+      <td cdk-cell *cdkCellDef="let element" class="amount-cell" [class.negative]="element.amount < 0" [class.positive]="element.amount > 0">
+        {{element.amount | number:'1.2-2'}}
+      </td>
+      <td cdk-footer-cell *cdkFooterCellDef class="footer-total" [class.negative]="(total$ | async)! < 0" [class.positive]="(total$ | async)! > 0">
+        {{total$ | async | number:'1.2-2'}}
+      </td>
+    </ng-container>
+    <tr cdk-header-row *cdkHeaderRowDef="displayedColumns"></tr>
+    <tr cdk-row *cdkRowDef="let row; columns: displayedColumns;"></tr>
+    <tr cdk-footer-row *cdkFooterRowDef="displayedColumns" class="footer-row"></tr>
+  </table>
+
+  <div class="empty-state" *ngIf="(positions$ | async)?.length === 0">
+    <mat-icon>receipt_long</mat-icon>
+    <p>Select a data point on the chart to view positions</p>
+  </div>
+</div>

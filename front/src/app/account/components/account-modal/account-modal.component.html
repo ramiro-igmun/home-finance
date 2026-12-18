@@ -1,0 +1,23 @@
+<div mat-dialog-content>
+  <p>{{isEdit ? 'Edit' : 'Create new'}} account</p>
+  <mat-form-field class="w-full">
+    <mat-label>Name</mat-label>
+    <input matInput [(ngModel)]="name">
+  </mat-form-field>
+  <mat-form-field class="w-full">
+    <mat-label>Type</mat-label>
+    <mat-select [(ngModel)]="type">
+      <mat-option *ngFor="let t of accountTypes" [value]="t">
+        {{getTypeLabel(t)}}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+  <mat-form-field class="w-full">
+    <mat-label>Color</mat-label>
+    <input matInput type="color" [(ngModel)]="color">
+  </mat-form-field>
+</div>
+<div mat-dialog-actions>
+  <button mat-button (click)="onNoClick()">Cancel</button>
+  <button mat-button [mat-dialog-close]="getResult()">{{isEdit ? 'Save' : 'Create'}}</button>
+</div>

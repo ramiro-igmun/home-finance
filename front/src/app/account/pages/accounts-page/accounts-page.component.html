@@ -1,0 +1,15 @@
+<div class="page-header">
+  <h1>Accounts</h1>
+  <button mat-raised-button color="primary" (click)="onAddAccount()">
+    <mat-icon>add</mat-icon>
+    Add Account
+  </button>
+</div>
+
+<div class="page-card">
+  <app-accounts-table [accounts]="(accounts$ | async) || []"
+                      (colorChange)="onColorChange($event)"
+                      (edit)="onEditAccount($event)"
+                      (delete)="onDeleteAccount($event)">
+  </app-accounts-table>
+</div>

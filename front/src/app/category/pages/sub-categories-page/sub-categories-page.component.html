@@ -1,0 +1,22 @@
+<div class="page-header">
+  <div class="breadcrumb">
+    <a routerLink="/categories" class="breadcrumb-link">
+      <mat-icon>arrow_back</mat-icon>
+      Category Groups
+    </a>
+    <span class="breadcrumb-separator">/</span>
+    <h1>{{group | replaceSpace: ' ': '_' | titlecase}}</h1>
+  </div>
+  <button mat-raised-button color="primary" (click)="onAddCategory()">
+    <mat-icon>add</mat-icon>
+    Add Category
+  </button>
+</div>
+
+<div class="page-card">
+  <app-categories-table [categories]="(categories$ | async) || []"
+                        [detailActive]="false"
+                        (colorChange)="onColorChange($event)"
+                        (delete)="onDeleteCategory($event)">
+  </app-categories-table>
+</div>

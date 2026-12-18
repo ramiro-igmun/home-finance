@@ -1,0 +1,71 @@
+<div *ngIf="summary" class="summary-table-container">
+  <table mat-table [dataSource]="summary" class="summary-table">
+    <ng-container matColumnDef="category">
+      <th mat-header-cell *matHeaderCellDef>Category</th>
+      <td mat-cell *matCellDef="let row" [class.group-row]="row.isGroup">
+        <div class="category-cell">
+          <span class="color-indicator" [style.background-color]="row.color"></span>
+          <span class="category-name">{{row.category}}</span>
+        </div>
+      </td>
+    </ng-container>
+    <ng-container matColumnDef="january">
+      <th mat-header-cell *matHeaderCellDef>Jan</th>
+      <td mat-cell *matCellDef="let row" [class.group-row]="row.isGroup" class="amount-cell">{{row.january | number:'1.0-0'}}</td>
+    </ng-container>
+    <ng-container matColumnDef="february">
+      <th mat-header-cell *matHeaderCellDef>Feb</th>
+      <td mat-cell *matCellDef="let row" [class.group-row]="row.isGroup" class="amount-cell">{{row.february | number:'1.0-0'}}</td>
+    </ng-container>
+    <ng-container matColumnDef="march">
+      <th mat-header-cell *matHeaderCellDef>Mar</th>
+      <td mat-cell *matCellDef="let row" [class.group-row]="row.isGroup" class="amount-cell">{{row.march | number:'1.0-0'}}</td>
+    </ng-container>
+    <ng-container matColumnDef="april">
+      <th mat-header-cell *matHeaderCellDef>Apr</th>
+      <td mat-cell *matCellDef="let row" [class.group-row]="row.isGroup" class="amount-cell">{{row.april | number:'1.0-0'}}</td>
+    </ng-container>
+    <ng-container matColumnDef="may">
+      <th mat-header-cell *matHeaderCellDef>May</th>
+      <td mat-cell *matCellDef="let row" [class.group-row]="row.isGroup" class="amount-cell">{{row.may | number:'1.0-0'}}</td>
+    </ng-container>
+    <ng-container matColumnDef="june">
+      <th mat-header-cell *matHeaderCellDef>Jun</th>
+      <td mat-cell *matCellDef="let row" [class.group-row]="row.isGroup" class="amount-cell">{{row.june | number:'1.0-0'}}</td>
+    </ng-container>
+    <ng-container matColumnDef="july">
+      <th mat-header-cell *matHeaderCellDef>Jul</th>
+      <td mat-cell *matCellDef="let row" [class.group-row]="row.isGroup" class="amount-cell">{{row.july | number:'1.0-0'}}</td>
+    </ng-container>
+    <ng-container matColumnDef="august">
+      <th mat-header-cell *matHeaderCellDef>Aug</th>
+      <td mat-cell *matCellDef="let row" [class.group-row]="row.isGroup" class="amount-cell">{{row.august | number:'1.0-0'}}</td>
+    </ng-container>
+    <ng-container matColumnDef="september">
+      <th mat-header-cell *matHeaderCellDef>Sep</th>
+      <td mat-cell *matCellDef="let row" [class.group-row]="row.isGroup" class="amount-cell">{{row.september | number:'1.0-0'}}</td>
+    </ng-container>
+    <ng-container matColumnDef="october">
+      <th mat-header-cell *matHeaderCellDef>Oct</th>
+      <td mat-cell *matCellDef="let row" [class.group-row]="row.isGroup" class="amount-cell">{{row.october | number:'1.0-0'}}</td>
+    </ng-container>
+    <ng-container matColumnDef="november">
+      <th mat-header-cell *matHeaderCellDef>Nov</th>
+      <td mat-cell *matCellDef="let row" [class.group-row]="row.isGroup" class="amount-cell">{{row.november | number:'1.0-0'}}</td>
+    </ng-container>
+    <ng-container matColumnDef="december">
+      <th mat-header-cell *matHeaderCellDef>Dec</th>
+      <td mat-cell *matCellDef="let row" [class.group-row]="row.isGroup" class="amount-cell">{{row.december | number:'1.0-0'}}</td>
+    </ng-container>
+    <ng-container matColumnDef="monthlyAverage">
+      <th mat-header-cell *matHeaderCellDef>Avg</th>
+      <td mat-cell *matCellDef="let row" [class.group-row]="row.isGroup" class="amount-cell highlight">{{row.monthlyAverage | number:'1.0-0'}}</td>
+    </ng-container>
+    <ng-container matColumnDef="total">
+      <th mat-header-cell *matHeaderCellDef>Total</th>
+      <td mat-cell *matCellDef="let row" [class.group-row]="row.isGroup" class="amount-cell highlight">{{row.total | number:'1.0-0'}}</td>
+    </ng-container>
+    <tr mat-header-row *matHeaderRowDef="columnsToDisplay"></tr>
+    <tr mat-row *matRowDef="let row; columns: columnsToDisplay" [class.group-row]="row.isGroup"></tr>
+  </table>
+</div>

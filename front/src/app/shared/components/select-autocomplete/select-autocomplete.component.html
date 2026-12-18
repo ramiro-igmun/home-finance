@@ -1,0 +1,13 @@
+<mat-form-field class="category-field" [appearance]="'outline'">
+  <input type="text"
+         matInput
+         [formControl]="valueControl"
+         [matAutocomplete]="auto"
+         [placeholder]="placeholder">
+  <mat-autocomplete #auto="matAutocomplete" 
+                    (optionSelected)="onOptionSelected($event.option.value)">
+    <mat-option *ngFor="let option of filteredOptions | async" [value]="option">
+      {{option}}
+    </mat-option>
+  </mat-autocomplete>
+</mat-form-field>

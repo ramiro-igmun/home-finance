@@ -1,0 +1,138 @@
+.dialog-content {
+  min-width: 400px;
+  padding-top: 16px;
+}
+
+.section-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.6);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.import-type-section {
+  margin-bottom: 24px;
+}
+
+.toggle-group {
+  width: 100%;
+
+  ::ng-deep .mat-button-toggle {
+    flex: 1;
+  }
+}
+
+.account-section {
+  margin-bottom: 24px;
+}
+
+.account-toggle {
+  margin-bottom: 12px;
+}
+
+.full-width {
+  width: 100%;
+
+  ::ng-deep .mat-mdc-form-field-infix {
+    width: auto !important;
+  }
+
+  ::ng-deep .mdc-notched-outline__notch {
+    border-right: none !important;
+    border-left: none !important;
+  }
+}
+
+.file-section {
+  margin-bottom: 16px;
+}
+
+.file-input-wrapper {
+  position: relative;
+}
+
+.file-input-hidden {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.file-input-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border: 2px dashed rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background-color: rgba(0, 0, 0, 0.02);
+
+  &:hover {
+    border-color: #3f51b5;
+    background-color: rgba(63, 81, 181, 0.04);
+  }
+
+  mat-icon {
+    color: rgba(0, 0, 0, 0.54);
+  }
+
+  span {
+    color: rgba(0, 0, 0, 0.7);
+    font-size: 14px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.status-message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: 4px;
+  margin-top: 16px;
+
+  mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
+
+  span {
+    font-size: 14px;
+  }
+
+  &.loading {
+    background-color: #e3f2fd;
+    color: #1565c0;
+
+    mat-icon {
+      animation: spin 1s linear infinite;
+    }
+  }
+
+  &.success {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+  }
+
+  &.error {
+    background-color: #ffebee;
+    color: #c62828;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

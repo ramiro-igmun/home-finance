@@ -1,0 +1,87 @@
+<div class="dashboard-container">
+  <!-- Balance Overview -->
+  <section class="balance-section">
+    <app-balance></app-balance>
+  </section>
+
+  <!-- Income/Expense Chart + Positions List -->
+  <section class="chart-section">
+    <div class="chart-card main-chart" #income_expense>
+      <div class="card-header">
+        <h2>Income vs Expenses</h2>
+        <span class="card-subtitle">Monthly comparison</span>
+      </div>
+      <div class="card-content">
+        <app-income-expense-graph (dataFilter)="onDataFilter($event)"
+                                  (renderComplete)="onIncomeExpenseRendered()"></app-income-expense-graph>
+      </div>
+    </div>
+    <div class="chart-card side-card" #position_list>
+      <div class="card-header">
+        <h2>Positions</h2>
+        <span class="card-subtitle">Filtered transactions</span>
+      </div>
+      <div class="card-content scrollable" *ngIf="incomeExpenseRendered">
+        <app-position-list [filter]="dataFilter"></app-position-list>
+      </div>
+    </div>
+  </section>
+
+  <!-- Income Summary -->
+  <section class="summary-section">
+    <mat-expansion-panel class="summary-panel">
+      <mat-expansion-panel-header>
+        <mat-panel-title>
+          <mat-icon>trending_up</mat-icon>
+          Income Summary
+        </mat-panel-title>
+        <mat-panel-description>
+          Monthly breakdown by category
+        </mat-panel-description>
+      </mat-expansion-panel-header>
+      <div class="panel-content">
+        <app-income-summary></app-income-summary>
+      </div>
+    </mat-expansion-panel>
+  </section>
+
+  <!-- Expense Chart + Pie -->
+  <section class="chart-section">
+    <div class="chart-card main-chart" #expense>
+      <div class="card-header">
+        <h2>Expenses by Category</h2>
+        <span class="card-subtitle">Monthly breakdown</span>
+      </div>
+      <div class="card-content">
+        <app-category-expense-graph (renderComplete)="onExpenseRendered()"></app-category-expense-graph>
+      </div>
+    </div>
+    <div class="chart-card side-card" #expense_summary>
+      <div class="card-header">
+        <h2>Distribution</h2>
+        <span class="card-subtitle">By category group</span>
+      </div>
+      <div class="card-content scrollable" *ngIf="expenseRendered">
+        <app-group-pie></app-group-pie>
+      </div>
+    </div>
+  </section>
+
+  <!-- Expenses Summary -->
+  <section class="summary-section">
+    <mat-expansion-panel class="summary-panel">
+      <mat-expansion-panel-header>
+        <mat-panel-title>
+          <mat-icon>trending_down</mat-icon>
+          Expenses Summary
+        </mat-panel-title>
+        <mat-panel-description>
+          Monthly breakdown by category
+        </mat-panel-description>
+      </mat-expansion-panel-header>
+      <div class="panel-content">
+        <app-expenses-summary></app-expenses-summary>
+      </div>
+    </mat-expansion-panel>
+  </section>
+</div>

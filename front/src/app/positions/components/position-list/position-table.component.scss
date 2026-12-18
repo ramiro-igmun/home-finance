@@ -1,0 +1,92 @@
+.position-viewport {
+  height: calc(100vh - 200px);
+  width: 100%;
+}
+
+.position-table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+th[mat-header-cell], td[mat-cell] {
+  padding: 0 16px;
+}
+
+th[mat-header-cell]:first-child, td[mat-cell]:first-child {
+  padding-left: 24px;
+}
+
+th[mat-header-cell]:last-child, td[mat-cell]:last-child {
+  padding-right: 24px;
+}
+
+.mat-column-date {
+  width: 120px;
+  min-width: 120px;
+}
+
+.mat-column-amount {
+  width: 100px;
+  min-width: 100px;
+  text-align: right;
+}
+
+.mat-column-description {
+  width: auto;
+  min-width: 200px;
+}
+
+.mat-column-group {
+  width: 170px;
+  min-width: 170px;
+}
+
+.mat-column-category {
+  width: 180px;
+  min-width: 180px;
+}
+
+.mat-column-type {
+  width: 100px;
+  min-width: 100px;
+}
+
+.mat-column-actions {
+  width: 60px;
+  min-width: 60px;
+  text-align: center;
+}
+
+mat-row, tr.mat-row,
+tr[mat-row] {
+  height: 48px;
+}
+
+mat-header-row, tr.mat-header-row,
+tr[mat-header-row] {
+  height: 56px;
+}
+
+.bg-blue-50 {
+  background-color: #f0f9ff;
+}
+
+.description-input {
+  width: 100%;
+  padding: 4px 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: inherit;
+  font-family: inherit;
+  background: white;
+
+  &:focus {
+    outline: none;
+    border-color: #1976d2;
+    box-shadow: 0 0 0 2px rgba(25, 118, 210, 0.2);
+  }
+}
+
+td[mat-cell]:has(.description-input) {
+  padding: 0 8px;
+}

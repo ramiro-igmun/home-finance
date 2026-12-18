@@ -1,0 +1,11 @@
+<div mat-dialog-content>
+  <p>Create new category</p>
+  <mat-form-field>
+    <mat-label>Name</mat-label>
+    <input matInput [(ngModel)]="category">
+  </mat-form-field>
+</div>
+<div mat-dialog-actions>
+  <button mat-button (click)="onNoClick()">Cancel</button>
+  <button mat-button [mat-dialog-close]="category">Ok</button>
+</div>
