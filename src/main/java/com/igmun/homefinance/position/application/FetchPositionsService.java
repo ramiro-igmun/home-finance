@@ -16,4 +16,8 @@ public class FetchPositionsService {
   public List<Position> retrievePositions(LocalDate beginDate, LocalDate endDate) {
     return positionRepository.findByDateBetween(beginDate, endDate);
   }
+
+  public void deletePosition(Long id) {
+    positionRepository.deleteById(id);
+  }
 }

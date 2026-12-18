@@ -22,7 +22,8 @@ public class RestPositionMapper {
         accountName = account.getName();
       }
     }
-    return new RestPositionDto(position.getDate(),
+    return new RestPositionDto(position.getId(),
+      position.getDate(),
       position.getAmount().setScale(2, RoundingMode.DOWN).toPlainString(),
       position.getParentCategory().getTag(),
       position.getCategory().getTag(),

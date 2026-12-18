@@ -8,7 +8,9 @@ import org.springframework.stereotype.Service;
 
 import java.time.*;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 @Service
 @RequiredArgsConstructor
@@ -23,6 +25,7 @@ public class FetchPeriodsService {
 
   private List<TimePeriod> getTimePeriods(LocalDate beginDate, LocalDate endDate) {
     List<TimePeriod> timePeriods = new ArrayList<>();
+    Set<Integer> addedYears = new HashSet<>();
     int totalMonths = (int) beginDate.until(endDate).toTotalMonths() + 1;
     IntStream.range(0, totalMonths).forEach(i -> {
       LocalDate date = beginDate.plusMonths(i);
@@ -31,7 +34,7 @@ public class FetchPeriodsService {
         yearMonth.getYear() + " " + yearMonth.getMonth().toString(),
         yearMonth.atDay(1).toString(),
         yearMonth.atEndOfMonth().toString()));
-      if (i % 12 == 0) {
+      if (addedYears.add(yearMonth.getYear())) {
         timePeriods.add(getYearPeriod(yearMonth.getYear()));
       }
     });

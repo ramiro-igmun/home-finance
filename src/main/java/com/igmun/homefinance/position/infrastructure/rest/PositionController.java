@@ -4,6 +4,7 @@ import com.igmun.homefinance.position.application.AssignCategoryService;
 import com.igmun.homefinance.position.application.BalanceService;
 import com.igmun.homefinance.position.application.FetchPositionsService;
 import com.igmun.homefinance.position.application.ImportService;
+import com.igmun.homefinance.position.application.UpdateDescriptionService;
 import com.igmun.homefinance.position.domain.Balance;
 import com.igmun.homefinance.position.infrastructure.excel.ExcelPositionRepository.ImportType;
 import lombok.RequiredArgsConstructor;
@@ -26,6 +27,7 @@ import java.util.Set;
   private final AssignCategoryService assignCategoryService;
   private final BalanceService balanceService;
   private final ImportService importService;
+  private final UpdateDescriptionService updateDescriptionService;
 
   @GetMapping
   public ListPositionsResponse retrievePositions(
@@ -51,6 +53,16 @@ import java.util.Set;
     assignCategoryService.assignCategory(assignCategoryRequest.description(),
       assignCategoryRequest.tag());
   }
+
+  @PutMapping("description")
+  @ResponseStatus(HttpStatus.CREATED)
+  public void updateDescription(
+    @RequestBody UpdateDescriptionRequest updateDescriptionRequest) {
+    updateDescriptionService.updateDescription(updateDescriptionRequest.id(),
+      updateDescriptionRequest.newDescription());
+  }
+
+  public record UpdateDescriptionRequest(Long id, String newDescription) {}
 
   private static final Set<String> ALLOWED_EXTENSIONS = Set.of("xls", "xlsx");
 
@@ -98,6 +110,12 @@ import java.util.Set;
     }
     String extension = filename.substring(dotIndex + 1).toLowerCase();
     return ALLOWED_EXTENSIONS.contains(extension);
+  }
+
+  @DeleteMapping("/{id}")
+  @ResponseStatus(HttpStatus.NO_CONTENT)
+  public void deletePosition(@PathVariable Long id) {
+    retrievePositionsService.deletePosition(id);
   }
 
 }

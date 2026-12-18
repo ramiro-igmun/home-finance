@@ -24,4 +24,5 @@ public interface PositionRepository {
   Position getOldestPosition(Long accountId);
   Position getNewestPosition();
   Position getNewestPosition(Long accountId);
+  void deleteById(Long id);
 }

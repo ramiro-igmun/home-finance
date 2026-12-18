@@ -84,4 +84,9 @@ public class PositionJdbcRepositoryAdapter implements PositionRepository {
   public Position getNewestPosition(Long accountId) {
     return jdbcMapper.toPosition(jdbcRepository.getNewestPositionByAccountId(accountId));
   }
+
+  @Override
+  public void deleteById(Long id) {
+    jdbcRepository.deleteById(id);
+  }
 }

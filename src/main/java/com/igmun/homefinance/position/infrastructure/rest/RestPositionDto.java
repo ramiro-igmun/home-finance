@@ -3,6 +3,7 @@ package com.igmun.homefinance.position.infrastructure.rest;
 import java.time.LocalDate;
 
 public record RestPositionDto(
+  Long id,
   LocalDate date,
   String amount,
   String categoryGroup,
