@@ -1,172 +1,107 @@
 # AGENTS.md
 
-This file contains guidelines for agentic coding assistants working in this home finance codebase.
+Personal home-finance app. The owner imports bank-statement Excel files, categorizes the
+movements and looks at income/expense charts. Single user, runs locally, no auth.
 
-## Project Structure
+## Repository layout
 
-This is a monorepo with two applications:
-- `home-finance/`: Spring Boot 3.1.0 + Java 21 backend (DDD architecture)
-- `home-finance-front/`: Angular 16 + TypeScript frontend
+Monorepo (git root = this folder):
 
-## Build, Lint, and Test Commands
+- `back/` — Spring Boot 3.1 + Java 21, Spring Data JDBC, H2 (file), Flyway. Package root
+  `com.igmun.homefinance`.
+- `front/` — Angular 16 (NgModule-based, not standalone), Angular Material + Tailwind,
+  Chart.js.
+- `Makefile` — entry point for running/building/checking both apps.
 
-### Backend (home-finance/)
+Communication: the front calls `http://localhost:8080/api/v0/...` (URL hardcoded in each
+service, no environment files). Back runs on 8080, front on 4200.
 
-```bash
-cd home-finance
+## Commands
 
-# Build the project
-./mvnw clean install
+There is no Maven wrapper: use `mvn`. Prefer the `make` targets.
 
-# Run tests
-./mvnw test
+| Goal | Command |
+|---|---|
+| Verify everything compiles (run after every change) | `make check` |
+| Backend only: compile / tests | `make check-back` / `cd back && mvn -q test` |
+| Single backend test | `cd back && mvn -q test -Dtest=ClassName#method` |
+| Frontend only: compile | `make check-front` (dev build) |
+| Run both apps | `make start` (or `start-back` / `start-front`) |
 
-# Run a single test class
-./mvnw test -Dtest=ClassName
+Known state of the checks (as of 2026-12):
 
-# Run a single test method
-./mvnw test -Dtest=ClassName#methodName
+- `mvn test`: 5 tests, `CategoryJdbcRepositoryTest.test_get_parent` fails (expects a
+  `SUBCATEGORY` row that doesn't exist). Tests are `@SpringBootTest` and hit the **real** H2
+  database at `~/.home_finance/data`.
+- `npm run build` (production) fails on the bundle size budget; use the dev build
+  (`make check-front`) to verify compilation.
+- The frontend has no unit tests.
+- Flyway migrations **fail on an empty database** (V3 reads `POSITION.ACCOUNT`, a column that
+  only existed in the owner's legacy DB). The app only starts against the existing DB.
 
-# Run the application
-./mvnw spring-boot:run
-```
+## Domain
 
-### Frontend (home-finance-front/)
+| Bounded context | Responsibility |
+|---|---|
+| `position` | A bank movement (date, amount, description, category, account). `Type` is derived from the sign of the amount (`<= 0` → EXPENSE). Excel/CSV import lives here. |
+| `category` | Two-level tree: a **group** (`parentId == null`) contains **subcategories**. Tags are stored upper-cased and are the identity (`equals` by tag). Category id `1` is the fallback "uncategorized" one. |
+| `categoryindex` | Auto-categorization memory: maps an exact position description → category id. Filled by `CategoryAssignedEventListener` when the user assigns a category. |
+| `account` | Bank account or card (`AccountType`: CHECKING, CREDIT_CARD, …). Created on import if missing. |
+| `summary` | Income/expense and monthly summaries for the dashboard. |
+| `graph` | Chart data: an *extractor* turns positions into raw data, a *converter* shapes it for Chart.js. |
+| `shared` | `DomainEvent`, `ApplicationEventBus` (wraps Spring events), colors. |
 
-```bash
-cd home-finance-front
+### Import flow (`POST /api/v0/positions/import/{account|card}`)
 
-# Start dev server
-npm start
-# or
-ng serve
+1. `ExcelPositionRepository` reads sheet 0 of the bank's Excel export: header on row 7, data
+   from row 9. Columns are found by Spanish header names (`fecha`, `concepto`, `fecha valor` /
+   `fecha de operación`, `importe` / `importe de la operación`, `saldo`).
+2. `ImportService`: card imports go to account `"<name> (Card)"`; movements containing
+   `TARJ.CRDTO` (the card's monthly settlement in the checking account) are dropped to avoid
+   double counting; each movement gets its category from `categoryindex` (exact description
+   match) or category `1`.
+3. Dedup is by date only: for an existing account, only movements strictly **after** the
+   newest stored date are saved.
 
-# Build for production
-npm run build
-# or
-ng build
+### Assigning a category
 
-# Run tests (Karma/Jasmine)
-npm run test
-# or
-ng test
+`PUT /api/v0/positions/category` assigns the category to **every** position with the same
+description, then publishes `CategoryAssignedEvent` so future imports reuse it.
 
-# Run a single test spec
-ng test --include='**/filename.spec.ts'
-```
+## Backend conventions
 
-## Backend Code Style (Java)
+- Layers per context: `domain/` (entities, value objects, events, repository interfaces) →
+  `application/` (one `@Service` per use case, e.g. `AssignCategoryService`) →
+  `infrastructure/{rest,persistence,excel,csv,eventlisteners}`.
+- Persistence: domain repository interface, implemented by a `*JdbcRepositoryAdapter` that
+  wraps a Spring Data JDBC `*JdbcRepository` and maps `*Jdbc` rows with a `*JdbcMapper`. SQL in
+  `@Query` with `@Param`.
+- REST: `@RestController @CrossOrigin("*") @RequestMapping("/api/v0/<resource>")`; request DTOs
+  are records; mappers convert domain ↔ DTO. Dates as `@DateTimeFormat(pattern =
+  "yyyy-MM-dd")`.
+- Money is `BigDecimal`, dates are `LocalDate`. Constructor injection via
+  `@RequiredArgsConstructor`. Not found → `NoSuchElementException`.
+- Schema changes: add a new `back/src/main/resources/db/migration/V<n>__<desc>.sql`. Never edit
+  an applied migration (the owner's DB would fail checksum validation). `schema.sql` and
+  `data.sql` are legacy and not executed (`spring.sql.init.mode=never`).
+- Style: 2-space indent, 100-char lines, Lombok.
 
-### Architecture Pattern
-Domain-Driven Design (DDD) with three layers per domain:
-- `domain/`: Business logic, entities, value objects, events, repositories (interfaces)
-- `application/`: Application services, use cases
-- `infrastructure/`: Implementations (REST controllers, JDBC repositories, CSV, event listeners)
+## Frontend conventions
 
-### Code Conventions
-- Indentation: 2 spaces
-- Line length: 100 characters
-- Character encoding: UTF-8
-- Line ending: LF (Unix)
-- Use Lombok annotations to reduce boilerplate:
-  - `@Getter` for read-only fields
-  - `@Setter` only for mutable fields (prefer immutability)
-  - `@RequiredArgsConstructor` for constructor injection
-  - `@NoArgsConstructor` for JPA/JDBC entities
-- Package naming: `com.igmun.homefinance.{boundedcontext}.{layer}`
+- Feature folders under `front/src/app/<feature>/` with `pages/`, `components/`,
+  `service(s)/`, `model/`. Every component must be declared in `app.module.ts`.
+- Services are `@Injectable({ providedIn: 'root' })`, expose Observables and hold the API URL in
+  `private readonly url`.
+- UI is Angular Material components plus Tailwind utility classes (`important: true`, so
+  Tailwind wins over Material styles).
+- Prefer for new code: single quotes, explicit types, `readonly` fields,
+  `takeUntilDestroyed()` for subscriptions. Existing code is not consistent about this; don't
+  reformat unrelated code.
 
-### Domain Model Patterns
-- Use static factory methods for entity creation: `Position.createPosition(...)`
-- Domain events extend `DomainEvent` and are published via `ApplicationEventBus`
-- Repository interfaces in domain layer, implementations in infrastructure
-- Use `BigDecimal` for all monetary values (never double/float)
-- Use `LocalDate` for dates (no java.util.Date)
+## Working agreements
 
-### Service Layer
-- Application services use constructor injection (no @Autowired on fields)
-- Services are annotated with `@Service` and `@RequiredArgsConstructor`
-- Use `Optional` for nullable return values from repositories
-- Throw `NoSuchElementException` for not found cases
-
-### REST Controllers
-- Use `@RestController`, `@CrossOrigin("*")`, `@RequiredArgsConstructor`
-- Request DTOs use records (e.g., `record CreateCategoryRequest(...)`)
-- Response DTOs use classes with constructor and field access
-- Use `@ResponseStatus` for success codes other than 200 OK
-- Date params: `@DateTimeFormat(pattern = "yyyy-MM-dd")`
-
-### Database
-- Spring Data JDBC (not JPA)
-- SQL queries in `@Query` annotations on repository interfaces
-- Use parameter binding with `@Param`
-
-## Frontend Code Style (TypeScript/Angular)
-
-### Code Conventions
-- Indentation: 2 spaces
-- Quotes: Single quotes for strings
-- Strict TypeScript mode enabled
-- Character encoding: UTF-8
-- Line ending: LF
-- Insert final newline at end of file
-- Trim trailing whitespace
-
-### Component Organization
-- File naming: `kebab-case.component.ts` / `.html` / `.scss`
-- Decorator order: `@Component({ selector, templateUrl, styleUrls })`
-- Use `standalone: false` (NgModule-based)
-- Define `selector` in kebab-case: `app-feature-name`
-
-### TypeScript Patterns
-- Use interfaces for data contracts, classes for logic
-- Model pattern: Interface for raw data + Class with constructor for typing
-- Readonly properties on interfaces: `readonly field: type`
-- Use `readonly` for all class properties (prefer immutability)
-- Export interfaces and enums, import them explicitly
-
-### RxJS Patterns
-- Services expose Observables, not Subjects directly
-- Use `shareReplay(1)` for caching HTTP responses
-- Use `takeUntilDestroyed()` in components to auto-unsubscribe
-- Use operators: `map`, `filter`, `tap`, `switchMap`, `scan`
-- Use `BehaviorSubject` for state that needs initial value
-
-### Services
-- Use `@Injectable({ providedIn: 'root' })` for singleton services
-- Private HTTP endpoint as readonly field: `private readonly url = '...'`
-- Constructor injection with `private httpClient: HttpClient`
-- Methods return Observables, not Promises
-
-### Imports
-- Angular imports first: `import { Component } from '@angular/core';`
-- Third-party imports second
-- Relative imports third (starting with `./` or `../`)
-- Group RxJS imports: `import { map, filter } from 'rxjs';`
-
-### General TypeScript
-- Use explicit types for function parameters and return types
-- Use union types for multiple options: `type?: PositionType`
-- Default parameters in function signatures: `exclusions: string[] = []`
-
-## General Conventions
-
-### EditorConfig (applies to both projects)
-- UTF-8 encoding
-- 2-space indentation
-- LF line endings
-- Trim trailing whitespace
-- Insert final newline
-- Max line length: 100 (Java), unlimited (TypeScript)
-
-### Import Ordering
-1. Java: JDK/Standard library → Third-party → Application
-2. TypeScript: Angular core → Angular modules → RxJS → Third-party → Relative
-
-### Error Handling
-- Backend: Return appropriate HTTP status codes, throw exceptions for validation errors
-- Frontend: Use RxJS `catchError` operator, show user-friendly error messages
-
-### Naming Conventions
-- Java: PascalCase for classes, camelCase for methods/variables, UPPER_SNAKE_CASE for constants
-- TypeScript: PascalCase for classes/interfaces, camelCase for methods/variables, kebab-case for files
-- Database: UPPER_SNAKE_CASE for tables/columns (e.g., POSITION, CATEGORY_ID)
+- Keep changes scoped; a feature that touches the API changes back and front in the same
+  commit.
+- Run `make check` before declaring a change done; report test results honestly, including
+  the known failure above.
+- Don't push, and don't delete or reset `~/.home_finance/`, without asking.

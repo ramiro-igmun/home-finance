@@ -4,3 +4,4 @@
 .vscode/*
 !front/.vscode/
 Capture.JPG
+.claude/settings.local.json

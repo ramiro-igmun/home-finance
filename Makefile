@@ -1,4 +1,4 @@
-.PHONY: start start-back start-front build install test clean stop help
+.PHONY: start start-back start-front build install test check check-back check-front clean stop help
 
 BACK_DIR = back
 FRONT_DIR = front
@@ -11,6 +11,7 @@ help:
 	@echo "  make build       - Build both projects"
 	@echo "  make install     - Install dependencies for both"
 	@echo "  make test        - Run tests for both"
+	@echo "  make check       - Fast compile check for both (use after every change)"
 	@echo "  make clean       - Clean build artifacts"
 
 start:
@@ -36,6 +37,14 @@ install:
 test:
 	cd $(BACK_DIR) && mvn test
 	cd $(FRONT_DIR) && npm run test
+
+check: check-back check-front
+
+check-back:
+	cd $(BACK_DIR) && mvn -q compile
+
+check-front:
+	cd $(FRONT_DIR) && npx ng build --configuration development
 
 clean:
 	cd $(BACK_DIR) && mvn clean
