@@ -6,7 +6,7 @@ import com.igmun.homefinance.categoryindex.domain.CategoryIndexRepository;
 import com.igmun.homefinance.category.domain.CategoryRepository;
 import com.igmun.homefinance.position.domain.PositionRepository;
 import com.igmun.homefinance.position.domain.event.CategoryAssignedEvent;
-import com.igmun.homefinance.shared.infraestructure.ApplicationEventBus;
+import com.igmun.homefinance.shared.infrastructure.ApplicationEventBus;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
